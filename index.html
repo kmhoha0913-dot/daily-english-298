@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E3A23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="하루 영어">
+<title>하루 영어 · 298문장 듣고 따라말하기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D4F26A'/%3E%3Cg stroke='%230E3A23' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='16' y1='26' x2='16' y2='38'/%3E%3Cline x1='24' y1='18' x2='24' y2='46'/%3E%3Cline x1='32' y1='12' x2='32' y2='52'/%3E%3Cline x1='40' y1='18' x2='40' y2='46'/%3E%3Cline x1='48' y1='26' x2='48' y2='38'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --font-serif: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
+
+    --maxw: 760px;
+    --forest: #0E3A23;
+    --lime: #D4F26A;
+
+    --ground: #F7F8F3;
+    --panel: #FFFFFF;
+    --panel-line: rgba(14,58,35,.10);
+    --panel-solid: #DDE4D7;
+    --card-bottom: #FBFCF6;
+    --card-line: rgba(14,58,35,.08);
+    --line: rgba(14,58,35,.10);
+
+    --ink: #12261C;
+    --ink-2: #33483A;
+    --muted: #53665A;
+    --faint: #6A7B70;
+    --eyebrow: #4C6454;
+
+    --sage-1: #DCEBBD;
+    --sage-2: #CFE4AC;
+    --focus-ink: #12261C;
+    --focus-sub: #2E4A36;
+    --focus-ko: #33483A;
+    --focus-dot: #1E4D33;
+    --ring: rgba(255,255,255,.55);
+
+    --pill-bg: #FBFCF6;
+    --pill-line: #C6D2BF;
+    --pill-ink: #1A2D22;
+    --pill-on: #D8E8B8;
+    --pill-on-line: #8FAB67;
+    --pill-on-ink: #0E3A23;
+
+    --play-bg: #0E3A23;
+    --play-ink: #FFFFFF;
+    --seek-fill: #0E3A23;
+    --seek-thumb: #0E3A23;
+    --track: #D9E0D2;
+
+    --field-bg: #F6F8F1;
+    --tabs-bg: #E9EFE1;
+    --tab-on-bg: #0E3A23;
+    --tab-on-ink: #FFFFFF;
+    --row-hover: #F1F5EA;
+    --row-current: #E9F2D8;
+    --tag-bg: #CFE4AC;
+    --tag-ink: #0E3A23;
+    --fav: #5F7D24;
+
+    --switch-track: #D5DED0;
+    --switch-knob: #FFFFFF;
+    --switch-on: #0E3A23;
+    --switch-knob-on: #FFFFFF;
+
+    --btn-solid-bg: #0E3A23;
+    --btn-solid-ink: #FFFFFF;
+
+    --focus-ring: #0E3A23;
+    --ring-soft: rgba(14,58,35,.12);
+
+    --shadow: 0 14px 40px rgba(14,58,35,.10);
+    --shadow-sm: 0 4px 14px rgba(14,58,35,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground: #0B120E;
+      --panel: #121D17;
+      --panel-line: rgba(255,255,255,.09);
+      --panel-solid: #24332A;
+      --card-bottom: #15231B;
+      --card-line: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.09);
+
+      --ink: #EDF4E7;
+      --ink-2: #C4D2C1;
+      --muted: #9FB0A0;
+      --faint: #84968A;
+      --eyebrow: #A9C29A;
+
+      --sage-1: #2A4429;
+      --sage-2: #365533;
+      --focus-ink: #F3F8EA;
+      --focus-sub: #C6D7BE;
+      --focus-ko: #B9CDB1;
+      --focus-dot: #D4F26A;
+      --ring: rgba(255,255,255,.12);
+
+      --pill-bg: #17261D;
+      --pill-line: rgba(255,255,255,.16);
+      --pill-ink: #E7EFE1;
+      --pill-on: #3B5A2B;
+      --pill-on-line: #7CA154;
+      --pill-on-ink: #EEF7DF;
+
+      --play-bg: #D4F26A;
+      --play-ink: #0E3A23;
+      --seek-fill: #D4F26A;
+      --seek-thumb: #D4F26A;
+      --track: rgba(255,255,255,.16);
+
+      --field-bg: #0E1812;
+      --tabs-bg: #1A2A20;
+      --tab-on-bg: #D4F26A;
+      --tab-on-ink: #0E3A23;
+      --row-hover: #18281F;
+      --row-current: #1E3321;
+      --tag-bg: #3F6139;
+      --tag-ink: #F0F7E6;
+      --fav: #D4F26A;
+
+      --switch-track: rgba(255,255,255,.18);
+      --switch-knob: #EDF4E7;
+      --switch-on: #D4F26A;
+      --switch-knob-on: #0E3A23;
+
+      --btn-solid-bg: #D4F26A;
+      --btn-solid-ink: #0E3A23;
+
+      --focus-ring: #D4F26A;
+      --ring-soft: rgba(212,242,106,.18);
+
+      --shadow: 0 18px 46px rgba(0,0,0,.52);
+      --shadow-sm: 0 4px 16px rgba(0,0,0,.34);
+    }
+  }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
+  html{ -webkit-text-size-adjust:100%; background:var(--ground); }
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:15px;
+    line-height:1.45;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{
+    font:inherit;
+    color:inherit;
+    border:0;
+    margin:0;
+    padding:0;
+    background:none;
+    cursor:pointer;
+    -webkit-appearance:none;
+    appearance:none;
+    text-align:left;
+    transition:transform .12s ease, background-color .16s ease, color .16s ease, border-color .16s ease, opacity .16s ease;
+  }
+  button:active{ transform:scale(.97); }
+  button:focus-visible, input:focus-visible{ outline:2px solid var(--focus-ring); outline-offset:2px; }
+  .ico{
+    width:20px; height:20px; flex:none; display:block;
+    fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .ico.fill{ fill:currentColor; }
+
+  /* ---------- header ---------- */
+  .topbar{ background:var(--forest); padding-top:env(safe-area-inset-top); }
+  .topbar-in{
+    max-width:var(--maxw);
+    margin:0 auto;
+    min-height:76px;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{
+    width:46px; height:46px; border-radius:13px; flex:none;
+    background:var(--lime);
+    display:grid; place-items:center;
+  }
+  .brand-mark svg{ width:26px; height:26px; display:block; }
+  .brand-text{ min-width:0; }
+  .brand-text h1{ margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.15; color:#fff; }
+  .brand-text p{ margin:3px 0 0; font-size:10.5px; font-weight:650; letter-spacing:.2em; line-height:1.2; color:rgba(255,255,255,.72); }
+
+  /* ---------- page ---------- */
+  .page{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:26px 16px calc(48px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    min-width:0;
+  }
+  @media (min-width:640px){
+    .topbar-in{ padding-left:24px; padding-right:24px; }
+    .page{ padding:32px 24px calc(56px + env(safe-area-inset-bottom)); gap:24px; }
+  }
+
+  .intro{ padding:0 4px; }
+  .eyebrow{ margin:0 0 8px; font-size:11.5px; font-weight:750; letter-spacing:.19em; line-height:1.2; color:var(--eyebrow); }
+  .intro h2{ margin:0; font-size:clamp(27px, 6.3vw, 35px); font-weight:800; letter-spacing:-.03em; line-height:1.18; color:var(--ink); }
+  .lead{ margin:8px 0 0; font-size:14px; line-height:1.55; color:var(--muted); }
+
+  /* ---------- focus card ---------- */
+  .focus{
+    border-radius:20px;
+    overflow:hidden;
+    background:var(--card-bottom);
+    border:1px solid var(--card-line);
+    box-shadow:var(--shadow);
+    min-width:0;
+  }
+  .focus.pulse{ animation:pickPulse .6s ease-out; }
+  @keyframes pickPulse{
+    0%{ box-shadow:0 0 0 0 rgba(143,171,103,.45), var(--shadow); }
+    100%{ box-shadow:0 0 0 14px rgba(143,171,103,0), var(--shadow); }
+  }
+  .focus-top{
+    position:relative;
+    overflow:hidden;
+    padding:22px 22px 28px;
+    background:linear-gradient(135deg, var(--sage-1) 0%, var(--sage-2) 100%);
+    color:var(--focus-ink);
+  }
+  .rings{ position:absolute; top:-44px; right:-56px; width:232px; height:232px; pointer-events:none; }
+  .focus-meta{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-size:13px; font-weight:650; line-height:1.3; color:var(--focus-sub);
+  }
+  .meta-left{ display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+  .meta-left .dot{ width:8px; height:8px; border-radius:50%; background:var(--focus-dot); flex:none; }
+  .meta-left b{ font-weight:800; letter-spacing:.03em; }
+  .meta-right{ font-size:12px; font-weight:600; color:var(--focus-ko); opacity:.9; white-space:nowrap; }
+
+  .focus-text{ position:relative; margin-top:clamp(24px, 5vw, 36px); cursor:pointer; }
+  .focus-text .en{
+    margin:0;
+    font-family:var(--font-serif);
+    font-size:clamp(27px, 7.2vw, 40px);
+    font-weight:700;
+    line-height:1.18;
+    letter-spacing:-.015em;
+    color:var(--focus-ink);
+    text-wrap:balance;
+    overflow-wrap:break-word;
+  }
+  .focus-text .ko{ margin:12px 0 0; font-size:16px; font-weight:500; line-height:1.45; color:var(--focus-ko); }
+  .ko-hint{ margin:12px 0 0; font-size:13px; line-height:1.45; color:var(--focus-ko); opacity:.78; }
+  .focus-text.peek .ko{ animation:koPeek .22s ease-out; }
+  @keyframes koPeek{ from{ opacity:0; transform:translateY(3px); } to{ opacity:1; transform:none; } }
+
+  .focus-bottom{ padding:18px 22px 22px; background:var(--card-bottom); }
+  @media (max-width:420px){
+    .focus-top{ padding:18px 18px 24px; }
+    .focus-bottom{ padding:16px 18px 20px; }
+  }
+
+  .audio-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; line-height:1.3; }
+  .audio-label{ font-weight:750; color:var(--ink); }
+  .pct{ font-weight:650; color:var(--muted); }
+
+  .seek{
+    -webkit-appearance:none; appearance:none;
+    display:block; width:100%; height:44px; margin:2px 0 0; padding:0;
+    background:transparent; cursor:pointer; touch-action:pan-y; --p:0%;
+  }
+  .seek::-webkit-slider-runnable-track{
+    height:6px; border-radius:999px;
+    background:linear-gradient(90deg, var(--seek-fill) 0%, var(--seek-fill) var(--p), var(--track) var(--p), var(--track) 100%);
+  }
+  .seek::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:20px; height:20px; margin-top:-7px; border-radius:50%;
+    background:var(--seek-thumb); border:0; box-shadow:0 2px 6px rgba(14,58,35,.28);
+  }
+  .seek::-moz-range-track{ height:6px; border-radius:999px; background:var(--track); }
+  .seek::-moz-range-progress{ height:6px; border-radius:999px; background:var(--seek-fill); }
+  .seek::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:var(--seek-thumb); border:0; box-shadow:0 2px 6px rgba(14,58,35,.28); }
+  .seek:focus-visible{ outline-offset:-6px; border-radius:12px; }
+
+  .times{ display:flex; align-items:center; justify-content:space-between; margin-top:-4px; font-size:12.5px; font-weight:550; color:var(--muted); }
+
+  .transport{ display:flex; align-items:center; justify-content:center; gap:24px; margin:12px 0 20px; }
+  .t-btn{
+    width:46px; height:46px; border-radius:50%; flex:none;
+    border:1px solid var(--pill-line); background:transparent; color:var(--ink);
+    display:grid; place-items:center;
+  }
+  .t-btn .ico{ width:20px; height:20px; }
+  .t-btn:active{ background:var(--row-hover); }
+  .play-btn{
+    width:68px; height:68px; border-radius:50%; flex:none;
+    background:var(--play-bg); color:var(--play-ink);
+    display:grid; place-items:center;
+    box-shadow:0 8px 20px rgba(14,58,35,.26);
+  }
+  .play-btn .ico{ width:28px; height:28px; }
+  .play-btn:active{ transform:scale(.95); }
+
+  .divider{ height:1px; background:var(--line); margin:0 0 16px; }
+
+  .pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pill{
+    height:44px; padding:0 15px; border-radius:999px;
+    border:1px solid var(--pill-line); background:var(--pill-bg); color:var(--pill-ink);
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:13.5px; font-weight:650; line-height:1; white-space:nowrap;
+  }
+  .pill .ico{ width:17px; height:17px; }
+  .pill[aria-pressed="true"]{ background:var(--pill-on); border-color:var(--pill-on-line); color:var(--pill-on-ink); }
+  .pill:active{ transform:scale(.96); }
+  #speedBtn .ico{ width:15px; height:15px; opacity:.75; margin-left:-2px; }
+
+  /* ---------- list panel ---------- */
+  .panel{
+    display:flex; flex-direction:column; gap:12px; min-width:0;
+    padding:14px;
+    border-radius:20px;
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    box-shadow:var(--shadow-sm);
+  }
+  .tabs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; border-radius:999px; background:var(--tabs-bg); }
+  .tab{
+    height:44px; border-radius:999px; min-width:0;
+    display:flex; align-items:center; justify-content:center; gap:5px;
+    font-size:13.5px; font-weight:650; line-height:1; color:var(--muted); white-space:nowrap;
+  }
+  .tab .n{ font-size:11.5px; font-weight:650; opacity:.8; }
+  .tab[aria-selected="true"]{ background:var(--tab-on-bg); color:var(--tab-on-ink); }
+  .tab[aria-selected="true"] .n{ opacity:.75; }
+
+  .search{
+    display:flex; align-items:center; gap:8px; height:48px; padding:0 4px 0 13px;
+    border-radius:14px; background:var(--field-bg); border:1px solid var(--panel-line);
+  }
+  .search .ico{ width:18px; height:18px; color:var(--muted); }
+  .search input{
+    flex:1; min-width:0; height:46px; border:0; outline:0; background:transparent;
+    color:var(--ink); font:inherit; font-size:16px; line-height:1.2;
+    -webkit-appearance:none; appearance:none;
+  }
+  .search input::placeholder{ color:var(--faint); }
+  .search input::-webkit-search-decoration,
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-results-button,
+  .search input::-webkit-search-results-decoration{ -webkit-appearance:none; display:none; }
+  .search:focus-within{ border-color:var(--focus-ring); box-shadow:0 0 0 3px var(--ring-soft); }
+  .search .clear{ width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--muted); flex:none; }
+  .search .clear .ico{ width:18px; height:18px; }
+
+  .list-bar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px; min-width:0; }
+  .only-toggle{
+    display:inline-flex; align-items:center; gap:8px; height:44px;
+    font-size:13px; font-weight:600; color:var(--ink-2); white-space:nowrap;
+  }
+  .sw{ width:38px; height:22px; border-radius:999px; background:var(--switch-track); position:relative; flex:none; transition:background-color .18s ease; }
+  .sw i{ position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:var(--switch-knob); box-shadow:0 1px 3px rgba(0,0,0,.22); transition:transform .18s ease, background-color .18s ease; }
+  .only-toggle[aria-checked="true"] .sw{ background:var(--switch-on); }
+  .only-toggle[aria-checked="true"] .sw i{ transform:translateX(16px); background:var(--switch-knob-on); }
+  .result-n{ font-size:12.5px; font-weight:550; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .restore-bar{ border-radius:14px; background:var(--field-bg); border:1px solid var(--panel-line); padding:10px 12px; }
+  .restore-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--ink-2); }
+  .restore-cap b{ color:var(--ink); font-weight:750; }
+  .restore-confirm p{ margin:2px 0 10px; font-size:13.5px; color:var(--ink-2); }
+  .restore-actions{ display:flex; gap:8px; justify-content:flex-end; }
+  .btn{ height:44px; padding:0 16px; border-radius:999px; font-size:13.5px; font-weight:700; white-space:nowrap; }
+  .btn-ghost{ border:1px solid var(--pill-line); background:var(--pill-bg); color:var(--ink); }
+  .btn-solid{ background:var(--btn-solid-bg); color:var(--btn-solid-ink); }
+
+  .list{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .row{ display:flex; align-items:stretch; gap:4px; min-width:0; border-radius:14px; }
+  .row-main{
+    flex:1; min-width:0;
+    display:flex; align-items:center; gap:10px;
+    min-height:56px; padding:9px 10px 9px 12px; border-radius:14px;
+  }
+  .row-main:active{ background:var(--row-current); }
+  .row.is-current .row-main{ background:var(--row-current); }
+  .row-num{ flex:none; width:30px; font-size:12px; font-weight:650; letter-spacing:.02em; color:var(--faint); padding-top:1px; }
+  .row-txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .row-en{ font-size:14.5px; font-weight:650; line-height:1.3; color:var(--ink); word-break:normal; overflow-wrap:anywhere; }
+  .row-ko{ font-size:12.5px; line-height:1.35; color:var(--muted); }
+  .row-flag{ flex:none; display:flex; align-items:center; gap:5px; padding-left:4px; }
+  .row-star{ width:15px; height:15px; color:var(--fav); }
+  .now-tag{
+    display:none; align-items:center; height:22px; padding:0 8px; border-radius:999px;
+    background:var(--tag-bg); color:var(--tag-ink);
+    font-size:11px; font-weight:700; white-space:nowrap;
+  }
+  .row.is-current .now-tag{ display:inline-flex; }
+  .row-restore{
+    flex:none; align-self:center; height:44px; padding:0 14px; border-radius:999px;
+    border:1px solid var(--pill-line); background:var(--pill-bg); color:var(--ink);
+    font-size:13px; font-weight:650; white-space:nowrap;
+  }
+  .row-restore:active{ background:var(--pill-on); }
+
+  .empty{ display:flex; flex-direction:column; align-items:center; gap:6px; padding:38px 16px 30px; text-align:center; }
+  .empty-ico{ width:30px; height:30px; color:var(--faint); margin-bottom:4px; }
+  .empty-t{ margin:0; font-size:15px; font-weight:700; color:var(--ink); }
+  .empty-s{ margin:0; max-width:280px; font-size:13px; line-height:1.5; color:var(--muted); }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:12px; right:12px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:50;
+    width:max-content; max-width:calc(100vw - 24px); margin:0 auto;
+    display:flex; align-items:center; gap:12px;
+    padding:10px 12px 10px 18px; border-radius:16px;
+    background:#123B27; color:#F3F7EE; border:1px solid rgba(212,242,106,.22);
+    font-size:13.5px; font-weight:550; line-height:1.4;
+    box-shadow:0 14px 34px rgba(0,0,0,.28);
+    opacity:0; transform:translateY(14px);
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.on{ opacity:1; transform:translateY(0); }
+  .toast button{
+    flex:none; height:40px; padding:0 14px; border-radius:11px;
+    background:var(--lime); color:#0E3A23; font-size:13px; font-weight:750; white-space:nowrap;
+  }
+  .toast button:active{ transform:scale(.95); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E3A23" stroke-width="2.4" stroke-linecap="round">
+        <line x1="5" y1="10" x2="5" y2="14"/>
+        <line x1="8.5" y1="7.2" x2="8.5" y2="16.8"/>
+        <line x1="12" y1="4.6" x2="12" y2="19.4"/>
+        <line x1="15.5" y1="7.2" x2="15.5" y2="16.8"/>
+        <line x1="19" y1="10" x2="19" y2="14"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>하루 영어</h1>
+      <p>LISTEN &amp; SPEAK</p>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="intro" aria-label="학습 안내">
+    <p class="eyebrow">SHADOWING PRACTICE</p>
+    <h2>듣고, 보고, 따라말하기</h2>
+    <p class="lead">생활 영어 문장을 들으며 한 문장씩 연습하세요.</p>
+  </section>
+
+  <section class="focus" id="focusCard" aria-label="현재 학습 문장">
+    <div class="focus-top">
+      <svg class="rings" viewBox="0 0 232 232" fill="none" stroke="var(--ring)" stroke-width="1.5" aria-hidden="true">
+        <circle cx="212" cy="0" r="152"/>
+        <circle cx="212" cy="0" r="110"/>
+        <circle cx="212" cy="0" r="68"/>
+      </svg>
+      <div class="focus-meta">
+        <span class="meta-left"><span class="dot" aria-hidden="true"></span>문장 <b id="fNum">001</b> / <span id="fTotal">298</span></span>
+        <span class="meta-right" id="fRemain">남은 298</span>
+      </div>
+      <div class="focus-text" id="focusText" role="button" tabindex="0" aria-label="현재 문장. 뜻이 가려져 있을 때 누르면 잠깐 보입니다.">
+        <p class="en" id="fEn"></p>
+        <p class="ko" id="fKo"></p>
+        <p class="ko-hint" id="fKoHint" hidden>카드를 누르면 뜻이 잠깐 보여요</p>
+      </div>
+    </div>
+
+    <div class="focus-bottom">
+      <div class="audio-head">
+        <span class="audio-label">오디오 재생</span>
+        <span class="pct" id="fPct">0%</span>
+      </div>
+      <input class="seek" id="seek" type="range" min="0" max="1190.57" step="0.05" value="0" aria-label="오디오 재생 위치">
+      <div class="times">
+        <span id="tCur">0:00</span>
+        <span id="tTot">19:50</span>
+      </div>
+      <div class="transport">
+        <button class="t-btn" id="prevBtn" type="button" aria-label="이전 문장"></button>
+        <button class="play-btn" id="playBtn" type="button" aria-label="재생"></button>
+        <button class="t-btn" id="nextBtn" type="button" aria-label="다음 문장"></button>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="pills" role="group" aria-label="학습 도구">
+        <button class="pill" id="speedBtn" type="button"><span id="speedLabel">1.0x 속도</span></button>
+        <button class="pill" id="repeatBtn" type="button" aria-pressed="false"><span>문장 반복</span></button>
+        <button class="pill" id="koBtn" type="button" aria-pressed="true">뜻 보기</button>
+        <button class="pill" id="favBtn" type="button" aria-pressed="false"><span id="favLabel">즐겨찾기</span></button>
+        <button class="pill" id="doneBtn" type="button"><span>학습 완료</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="문장 목록">
+    <div class="tabs" id="tabs" role="tablist" aria-label="목록 분류">
+      <button class="tab" type="button" role="tab" data-tab="learning" aria-selected="true" aria-controls="list">학습 중 <span class="n" id="nLearning">298</span></button>
+      <button class="tab" type="button" role="tab" data-tab="fav" aria-selected="false" aria-controls="list">즐겨찾기 <span class="n" id="nFav">0</span></button>
+      <button class="tab" type="button" role="tab" data-tab="done" aria-selected="false" aria-controls="list">완료됨 <span class="n" id="nDone">0</span></button>
+    </div>
+
+    <div class="search">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="번호 · 영어 · 한국어 검색" aria-label="문장 검색">
+      <button class="clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="list-bar">
+      <button class="only-toggle" id="onlyBtn" type="button" role="switch" aria-checked="true">
+        <span class="sw" aria-hidden="true"><i></i></span>
+        <span>미완료만 듣기</span>
+      </button>
+      <span class="result-n" id="resultCount" aria-live="polite"></span>
+    </div>
+
+    <div class="restore-bar" id="restoreBar" hidden></div>
+    <div class="list" id="list" role="tabpanel" aria-label="문장 목록"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastAct" hidden></button>
+</div>
+
+<audio id="audio" src="audio.mp3" preload="metadata"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var SENTENCES = [{"id":1,"en":"I'm looking in the mirror.","ko":"거울을 보고 있어요.","start":0.0,"end":1.651},{"id":2,"en":"I'll be right there.","ko":"금방 갈게요.","start":4.444,"end":5.18},{"id":3,"en":"I took off my shirt.","ko":"셔츠를 벗었습니다.","start":7.983,"end":9.603},{"id":4,"en":"Can you turn on the light?","ko":"불 좀 켜줄래요?","start":12.4,"end":13.385},{"id":5,"en":"Turn off the laptop.","ko":"노트북 좀 꺼 봐.","start":16.188,"end":17.358},{"id":6,"en":"Have a good one.","ko":"좋은 하루 보내세요.","start":20.151,"end":20.802},{"id":7,"en":"I'm almost there.","ko":"거의 다 왔어요.","start":23.609,"end":24.963},{"id":8,"en":"Where do you live?","ko":"어디 사세요?","start":27.75,"end":28.612},{"id":9,"en":"I took a nap for an hour.","ko":"한 시간 낮잠 잤어.","start":31.398,"end":32.834},{"id":10,"en":"I'm good. Thanks.","ko":"어, 괜찮아요. 감사합니다.","start":35.623,"end":36.772},{"id":11,"en":"No problem.","ko":"문제없어요.","start":39.569,"end":40.222},{"id":12,"en":"I'd love to.","ko":"너무 좋죠.","start":43.029,"end":43.89},{"id":13,"en":"That sounds great.","ko":"그거 좋은데요.","start":46.69,"end":48.123},{"id":14,"en":"I'm having breakfast.","ko":"아침 먹고 있는 중이에요.","start":50.916,"end":52.04},{"id":15,"en":"Are you coming?","ko":"오고 있어?","start":54.844,"end":55.578},{"id":16,"en":"I'm not that tired.","ko":"나 그렇게 안 피곤해.","start":58.39,"end":60.465},{"id":17,"en":"I've never smoked.","ko":"담배 피워 본 적 없어요.","start":63.259,"end":64.156},{"id":18,"en":"I'm waiting outside.","ko":"밖에서 기다리고 있어.","start":66.954,"end":68.281},{"id":19,"en":"I have a dog.","ko":"개를 키우고 있어요.","start":71.084,"end":71.877},{"id":20,"en":"Do you need help?","ko":"도움 필요하세요?","start":74.676,"end":75.522},{"id":21,"en":"I was really embarrassed.","ko":"정말 창피했어요.","start":78.325,"end":80.286},{"id":22,"en":"Is it okay?","ko":"괜찮아요?","start":83.084,"end":83.934},{"id":23,"en":"You're right.","ko":"네가 맞아.","start":86.739,"end":87.962},{"id":24,"en":"I think so too.","ko":"나도 그렇게 생각해.","start":90.768,"end":91.565},{"id":25,"en":"I'm walking down the street.","ko":"길을 따라 걷고 있어요.","start":94.372,"end":95.548},{"id":26,"en":"Go straight and turn left.","ko":"직진해서 왼쪽으로 가세요.","start":98.355,"end":100.101},{"id":27,"en":"Will you join us?","ko":"함께 할래요?","start":102.894,"end":103.877},{"id":28,"en":"Not at all.","ko":"전혀요.","start":106.681,"end":107.4},{"id":29,"en":"Get on the bus.","ko":"저 버스를 타세요.","start":110.202,"end":111.102},{"id":30,"en":"It's good.","ko":"이거 괜찮다, 맛있다.","start":113.906,"end":114.401},{"id":31,"en":"Do you want more?","ko":"더 드릴까요?","start":117.209,"end":118.098},{"id":32,"en":"I'm not that hungry.","ko":"저 그렇게 배고프지 않아요.","start":120.902,"end":121.977},{"id":33,"en":"I'm just looking around.","ko":"저 그냥 둘러보고 있어요.","start":124.776,"end":126.341},{"id":34,"en":"I will take a taxi.","ko":"저는 택시를 탈 거예요.","start":129.128,"end":130.665},{"id":35,"en":"Of course.","ko":"물론이죠.","start":133.451,"end":134.231},{"id":36,"en":"Please take a seat.","ko":"자리에 앉아 주세요.","start":137.023,"end":137.993},{"id":37,"en":"Can you help me out?","ko":"저 좀 도와줄 수 있나요?","start":140.797,"end":141.574},{"id":38,"en":"Thank you for your help.","ko":"도와줘서 고마워요.","start":144.385,"end":145.327},{"id":39,"en":"What was that?","ko":"뭐라고요?","start":148.13,"end":148.697},{"id":40,"en":"I'm thinking about her.","ko":"그녀를 생각하고 있어.","start":151.497,"end":152.673},{"id":41,"en":"Come on in.","ko":"들어오세요.","start":155.465,"end":156.078},{"id":42,"en":"Gather around, everyone.","ko":"모두 모여 보세요.","start":158.882,"end":160.042},{"id":43,"en":"It looks nice.","ko":"괜찮아 보인다.","start":162.845,"end":163.943},{"id":44,"en":"That's enough.","ko":"충분한데.","start":166.733,"end":167.667},{"id":45,"en":"Where did you get it?","ko":"어디서 샀어?","start":170.468,"end":171.241},{"id":46,"en":"Who cares?","ko":"누가 신경 써?","start":174.042,"end":174.929},{"id":47,"en":"I'm full now.","ko":"나 지금 너무 배불러.","start":177.722,"end":178.932},{"id":48,"en":"She is really lovely.","ko":"그녀는 정말로 사랑스러워.","start":181.715,"end":183.454},{"id":49,"en":"He is pretty mature.","ko":"그는 제법 성숙해.","start":186.255,"end":187.406},{"id":50,"en":"It doesn't matter.","ko":"상관없어요.","start":190.21,"end":191.108},{"id":51,"en":"I'm getting ready.","ko":"준비하고 있는 중이야.","start":193.906,"end":194.774},{"id":52,"en":"The traffic is really bad today.","ko":"오늘 길 진짜 막힌다.","start":197.572,"end":199.85},{"id":53,"en":"I'm on the third floor.","ko":"3층에 있어요.","start":202.654,"end":203.768},{"id":54,"en":"What's the matter?","ko":"무슨 일이야?","start":206.567,"end":207.271},{"id":55,"en":"Can I go in?","ko":"들어가도 돼요?","start":210.061,"end":210.833},{"id":56,"en":"Take it easy.","ko":"너무 무리하지 마.","start":213.638,"end":214.288},{"id":57,"en":"I'm on my way.","ko":"가는 중이야.","start":217.09,"end":217.855},{"id":58,"en":"You scared me.","ko":"아, 놀랐잖아.","start":220.652,"end":221.603},{"id":59,"en":"It's up to you.","ko":"네가 결정해.","start":224.4,"end":225.366},{"id":60,"en":"I'm so annoyed.","ko":"정말 짜증 나.","start":228.173,"end":229.677},{"id":61,"en":"Why not?","ko":"왜 안 돼?","start":232.474,"end":233.04},{"id":62,"en":"Did you sleep well?","ko":"잘 잤어?","start":235.845,"end":236.614},{"id":63,"en":"Go for it.","ko":"해 봐, 도전해 봐.","start":239.407,"end":239.928},{"id":64,"en":"Why don't you call her?","ko":"그녀한테 전화해 보는 게 어때?","start":242.734,"end":243.678},{"id":65,"en":"Can I try this on?","ko":"이거 입어봐도 돼요?","start":246.482,"end":247.508},{"id":66,"en":"Let's meet tomorrow.","ko":"내일 만나자.","start":250.313,"end":251.283},{"id":67,"en":"What a coincidence!","ko":"이런 우연이 다 있네.","start":254.086,"end":255.312},{"id":68,"en":"I'm in a rush.","ko":"내가 지금 좀 급해서.","start":258.109,"end":259.106},{"id":69,"en":"Can you drive?","ko":"운전할 수 있어요?","start":261.907,"end":262.587},{"id":70,"en":"I didn't drink at all.","ko":"전혀 안 마셨어요.","start":265.379,"end":266.511},{"id":71,"en":"It's no big deal.","ko":"별일 아니야.","start":269.315,"end":270.041},{"id":72,"en":"How was your day?","ko":"오늘 하루 어땠어?","start":272.848,"end":273.445},{"id":73,"en":"That makes sense.","ko":"그거 말 되는데?","start":276.246,"end":276.966},{"id":74,"en":"Sit next to me.","ko":"내 옆에 앉아.","start":279.748,"end":280.643},{"id":75,"en":"I'm feeling better.","ko":"기분이 나아지고 있어.","start":283.429,"end":284.516},{"id":76,"en":"You can do it.","ko":"할 수 있어.","start":287.321,"end":288.23},{"id":77,"en":"That sounds fun.","ko":"재밌겠는데.","start":291.026,"end":291.842},{"id":78,"en":"I found it interesting.","ko":"이거 되게 흥미롭더라.","start":294.649,"end":295.934},{"id":79,"en":"Are you okay?","ko":"너 괜찮아?","start":298.735,"end":299.491},{"id":80,"en":"I'm not drunk. I'm a little tipsy.","ko":"나 안 취했어, 살짝 알딸딸해.","start":302.289,"end":305.252},{"id":81,"en":"Did you hear that?","ko":"방금 들었어?","start":308.053,"end":308.736},{"id":82,"en":"Don't give up.","ko":"포기하지 마.","start":311.538,"end":312.161},{"id":83,"en":"What time is it now?","ko":"지금 몇 시예요?","start":314.961,"end":315.907},{"id":84,"en":"Trust me, please.","ko":"믿어 줘, 제발.","start":318.702,"end":320.369},{"id":85,"en":"Could you repeat that?","ko":"다시 말해 줄 수 있어요?","start":323.165,"end":324.237},{"id":86,"en":"I knew it.","ko":"이럴 줄 알았어.","start":327.043,"end":327.875},{"id":87,"en":"Something is wrong.","ko":"뭔가 잘못됐어.","start":330.67,"end":332.022},{"id":88,"en":"I'm having fun.","ko":"잘 놀고 있어.","start":334.83,"end":335.92},{"id":89,"en":"I'm hanging out with my friends.","ko":"친구들이랑 놀고 있는 중이야.","start":338.718,"end":340.161},{"id":90,"en":"I respect my parents.","ko":"부모님을 존경해.","start":342.958,"end":344.218},{"id":91,"en":"I was upset earlier.","ko":"아까 기분 안 좋았어.","start":347.016,"end":348.473},{"id":92,"en":"How much is it?","ko":"이거 얼마예요?","start":351.268,"end":351.995},{"id":93,"en":"My phone is dead.","ko":"핸드폰이 꺼졌어.","start":354.795,"end":355.656},{"id":94,"en":"Are you bored?","ko":"심심해요?","start":358.457,"end":359.518},{"id":95,"en":"Maybe next time.","ko":"다음에요.","start":362.306,"end":363.188},{"id":96,"en":"Get dressed.","ko":"옷 입어.","start":365.993,"end":366.806},{"id":97,"en":"I'm brushing my teeth.","ko":"양치하고 있는 중이에요.","start":369.604,"end":370.847},{"id":98,"en":"It takes an hour.","ko":"한 시간 걸려요.","start":373.653,"end":374.483},{"id":99,"en":"I'll be right back.","ko":"금방 돌아올게요.","start":377.282,"end":378.743},{"id":100,"en":"I'm putting on my shoes.","ko":"신발 신고 있는 중이야.","start":381.532,"end":382.571},{"id":101,"en":"I will get off at the next station.","ko":"다음 역에서 내려요.","start":385.369,"end":387.133},{"id":102,"en":"What do you think about it?","ko":"어떻게 생각해?","start":389.941,"end":390.845},{"id":103,"en":"I wasn't feeling well this morning.","ko":"오늘 아침에 컨디션이 안 좋았어.","start":393.649,"end":395.25},{"id":104,"en":"You look like your mother.","ko":"엄마 닮았다.","start":398.051,"end":399.408},{"id":105,"en":"It feels like summer.","ko":"이제 여름인가 봐.","start":402.199,"end":403.829},{"id":106,"en":"Could I get a coffee?","ko":"커피 한 잔 주세요.","start":406.63,"end":407.659},{"id":107,"en":"I wish I could.","ko":"나도 그럴 수 있으면 좋겠다.","start":410.464,"end":411.795},{"id":108,"en":"Never mind.","ko":"신경 쓰지 마세요.","start":414.587,"end":415.146},{"id":109,"en":"I don't care about it.","ko":"신경 안 써요.","start":417.943,"end":418.928},{"id":110,"en":"Can you speak more slowly?","ko":"조금만 천천히 얘기해 줄래요?","start":421.731,"end":423.829},{"id":111,"en":"I study English consistently.","ko":"저는 꾸준하게 영어 공부를 해요.","start":426.633,"end":428.603},{"id":112,"en":"Do you mind?","ko":"괜찮으실까요?","start":431.408,"end":432.464},{"id":113,"en":"I'd rather not say.","ko":"괜찮다면 안 말할래요.","start":435.257,"end":436.869},{"id":114,"en":"I'm afraid I can't.","ko":"유감이지만 어쩔 수가 없네요.","start":439.672,"end":440.859},{"id":115,"en":"I'm washing off my makeup.","ko":"메이크업 지우는 중이야.","start":443.654,"end":444.736},{"id":116,"en":"What time will you arrive?","ko":"몇 시에 도착해?","start":447.536,"end":448.715},{"id":117,"en":"I didn't expect that.","ko":"전혀 예측 못 했어.","start":451.502,"end":453.125},{"id":118,"en":"I'm looking forward to it.","ko":"너무 기대돼.","start":455.925,"end":456.787},{"id":119,"en":"Are you on Instagram?","ko":"인스타그램 하세요?","start":459.586,"end":460.48},{"id":120,"en":"I was worried about you.","ko":"너 걱정했잖아.","start":463.284,"end":464.541},{"id":121,"en":"I'm curious about it.","ko":"그거 궁금한데?","start":467.341,"end":468.711},{"id":122,"en":"He doesn't look like a bad person.","ko":"그는 나쁜 사람처럼 보이지 않아.","start":471.511,"end":473.315},{"id":123,"en":"Do you want me to help you?","ko":"내가 널 도와주기를 바래?","start":476.118,"end":477.304},{"id":124,"en":"I haven't thought about it.","ko":"생각 안 해봤어.","start":480.106,"end":481.353},{"id":125,"en":"I need some time to unwind.","ko":"난 좀 쉴 시간이 필요해.","start":484.158,"end":485.768},{"id":126,"en":"That must be tough.","ko":"힘들겠다.","start":488.568,"end":489.829},{"id":127,"en":"You must have been happy.","ko":"행복했겠는데.","start":492.615,"end":493.834},{"id":128,"en":"I have no idea.","ko":"전혀 모르겠어.","start":496.633,"end":497.671},{"id":129,"en":"I knew you'd like it.","ko":"네가 좋아할 줄 알았어.","start":500.472,"end":501.863},{"id":130,"en":"I'm checking my phone.","ko":"핸드폰 보고 있는 중이야.","start":504.669,"end":505.619},{"id":131,"en":"I'm out of breath.","ko":"아, 숨차.","start":508.421,"end":509.404},{"id":132,"en":"I like going for a run.","ko":"달리기하러 가는 걸 좋아해요.","start":512.199,"end":513.448},{"id":133,"en":"It's not my thing.","ko":"나랑 안 맞아.","start":516.29,"end":517.345},{"id":134,"en":"I'm a big fan of soccer.","ko":"나 축구 진짜 좋아해.","start":520.143,"end":521.702},{"id":135,"en":"Where is the restroom?","ko":"화장실이 어디예요?","start":524.496,"end":525.564},{"id":136,"en":"I've got to go now.","ko":"이제 가 봐야겠다.","start":528.367,"end":529.268},{"id":137,"en":"It was nice meeting you.","ko":"만나서 반가웠어요.","start":532.054,"end":533.049},{"id":138,"en":"What do you do?","ko":"어떤 일 하세요?","start":535.848,"end":536.432},{"id":139,"en":"Have you ever been there before?","ko":"거기 가 본 적 있어요?","start":539.233,"end":540.268},{"id":140,"en":"It is the best ever.","ko":"이거 진짜 최고다.","start":543.063,"end":544.759},{"id":141,"en":"I highly recommend that.","ko":"나 그거 강추해.","start":547.562,"end":548.716},{"id":142,"en":"This is my all-time favorite movie.","ko":"이게 내 최애 영화야.","start":551.524,"end":554.186},{"id":143,"en":"I binge-watched a drama series.","ko":"나 드라마 정주행했어.","start":556.991,"end":559.059},{"id":144,"en":"Sorry, my mistake.","ko":"미안, 내 잘못이야.","start":561.854,"end":563.279},{"id":145,"en":"I didn't get it.","ko":"무슨 말인지 모르겠어.","start":566.079,"end":567.447},{"id":146,"en":"Let's take things slow.","ko":"서두르지 말자.","start":570.235,"end":571.402},{"id":147,"en":"Should we order delivery?","ko":"배달시켜 먹을까?","start":574.208,"end":575.799},{"id":148,"en":"How about getting a beer after this?","ko":"끝나고 맥주 한잔 어때?","start":578.603,"end":580.151},{"id":149,"en":"That sounds like a plan.","ko":"그것 좋은 계획이다.","start":582.949,"end":584.327},{"id":150,"en":"Can you turn down the volume?","ko":"소리 좀 줄여 주실래요?","start":587.133,"end":588.59},{"id":151,"en":"I can't think of the word.","ko":"단어가 생각이 안 나.","start":591.392,"end":592.13},{"id":152,"en":"I wasn't that sad.","ko":"나 그렇게 안 슬펐어.","start":594.935,"end":595.84},{"id":153,"en":"I almost cried.","ko":"나 거의 울 뻔했잖아.","start":598.67,"end":599.423},{"id":154,"en":"I cut my finger.","ko":"손가락을 베었어.","start":602.23,"end":603.579},{"id":155,"en":"I twisted my ankle.","ko":"발목을 삐었어.","start":606.383,"end":607.518},{"id":156,"en":"Thanks for having me.","ko":"초대해 줘서 고마워요.","start":610.319,"end":610.966},{"id":157,"en":"It's not that far from here.","ko":"여기서 그렇게 안 멀어요.","start":613.756,"end":615.055},{"id":158,"en":"What made you learn English?","ko":"왜 영어를 배우기로 하셨어요?","start":617.863,"end":619.299},{"id":159,"en":"Same as usual.","ko":"항상 똑같죠.","start":622.103,"end":623.054},{"id":160,"en":"It couldn't be better.","ko":"이보다 좋을 순 없어.","start":625.864,"end":627.009},{"id":161,"en":"Do you like working out?","ko":"운동하는 거 좋아해요?","start":629.797,"end":630.963},{"id":162,"en":"I thought she would come.","ko":"그녀가 올 줄 알았는데.","start":633.764,"end":635.041},{"id":163,"en":"I prefer summer to winter.","ko":"난 겨울보다 여름이 좋아.","start":637.849,"end":639.289},{"id":164,"en":"I'd rather go home now.","ko":"지금 집에 가는 게 낫겠다.","start":642.088,"end":643.306},{"id":165,"en":"Were you busy yesterday?","ko":"어제 바빴어?","start":646.109,"end":647.321},{"id":166,"en":"Why would I do that?","ko":"내가 그걸 왜 하냐?","start":650.125,"end":651.329},{"id":167,"en":"Why did you do that?","ko":"너 왜 그랬어?","start":654.132,"end":655.603},{"id":168,"en":"I have feelings for her.","ko":"나 그녀한테 호감 있어.","start":658.401,"end":659.898},{"id":169,"en":"I have a crush on him.","ko":"그한테 반했어.","start":662.702,"end":663.625},{"id":170,"en":"How do I look?","ko":"나 어때?","start":666.426,"end":667.194},{"id":171,"en":"It smells really good.","ko":"냄새 너무 좋다.","start":669.999,"end":671.249},{"id":172,"en":"Is it obvious?","ko":"티 나?","start":674.053,"end":674.976},{"id":173,"en":"I used to study a lot.","ko":"예전에 공부 많이 했었는데.","start":677.765,"end":680.006},{"id":174,"en":"I feel like doing something fun.","ko":"뭔가 재밌는 게 하고 싶은데.","start":682.795,"end":684.403},{"id":175,"en":"I got wrinkles on my face.","ko":"얼굴에 주름 생겼어.","start":687.213,"end":688.974},{"id":176,"en":"The more, the better.","ko":"많을수록 좋지.","start":691.769,"end":693.004},{"id":177,"en":"Can I get a refund?","ko":"환불할 수 있을까요?","start":695.812,"end":696.837},{"id":178,"en":"Sorry to bother you.","ko":"실례합니다.","start":699.613,"end":701.008},{"id":179,"en":"Have you seen my phone?","ko":"내 핸드폰 봤어?","start":703.811,"end":705.111},{"id":180,"en":"How do you get to work?","ko":"출근 어떻게 하세요?","start":707.904,"end":709.005},{"id":181,"en":"I can't be bothered.","ko":"귀찮아.","start":711.794,"end":713.416},{"id":182,"en":"I wanna sleep in.","ko":"늦게까지 자고 싶어.","start":716.21,"end":717.397},{"id":183,"en":"I broke up with him.","ko":"나 그랑 헤어졌어.","start":720.197,"end":721.12},{"id":184,"en":"Do you want another drink?","ko":"한 잔 더 할래?","start":723.905,"end":724.728},{"id":185,"en":"I can't stand it anymore.","ko":"더 이상 못 참아.","start":727.525,"end":729.174},{"id":186,"en":"Where have you been?","ko":"어디 갔다 왔어?","start":731.965,"end":733.075},{"id":187,"en":"I don't think it's a good idea.","ko":"좋은 생각 아닌 거 같은데.","start":735.878,"end":737.765},{"id":188,"en":"It's not your business.","ko":"네 알바 아니잖아.","start":740.568,"end":741.652},{"id":189,"en":"It's so kind of you.","ko":"너무 친절하다.","start":744.446,"end":745.574},{"id":190,"en":"I'm done with it.","ko":"끝났다.","start":748.374,"end":749.103},{"id":191,"en":"Something feels off.","ko":"뭔가 쎄한데.","start":751.899,"end":753.658},{"id":192,"en":"I'm in my mid-30s.","ko":"저는 30대 중반이에요.","start":756.456,"end":757.558},{"id":193,"en":"It's not as hard as I thought.","ko":"생각만큼 어렵지 않네.","start":760.357,"end":761.977},{"id":194,"en":"I'm about to go out.","ko":"막 나가려던 참이야.","start":764.781,"end":765.663},{"id":195,"en":"I'm seeing someone.","ko":"누구 만나고 있어, 썸 타는 중이야.","start":768.466,"end":769.819},{"id":196,"en":"Hand it in by Monday.","ko":"월요일까지 제출하세요.","start":772.622,"end":773.944},{"id":197,"en":"Did you see that?","ko":"봤어, 방금?","start":776.749,"end":778.097},{"id":198,"en":"What happened?","ko":"무슨 일이야?","start":780.893,"end":781.784},{"id":199,"en":"I try to wake up early in the morning.","ko":"아침에 일찍 일어나려고 하고 있어.","start":784.585,"end":786.475},{"id":200,"en":"Time flies.","ko":"시간 진짜 빠르다.","start":789.287,"end":790.569},{"id":201,"en":"I'd like to get a cat.","ko":"고양이 키우고 싶다.","start":793.368,"end":794.707},{"id":202,"en":"I'm going to get married.","ko":"나 결혼한다.","start":797.512,"end":799.528},{"id":203,"en":"Please let me know.","ko":"나한테 말해 줘.","start":802.327,"end":803.277},{"id":204,"en":"I'm taking my dog for a walk.","ko":"강아지 산책 중이야.","start":806.082,"end":807.414},{"id":205,"en":"It's been 10 years.","ko":"10년 됐네.","start":810.218,"end":811.706},{"id":206,"en":"It's been a while.","ko":"오래됐다.","start":814.507,"end":815.572},{"id":207,"en":"That's so annoying.","ko":"그거 진짜 거슬리네.","start":818.37,"end":819.817},{"id":208,"en":"I can't help it.","ko":"어쩔 수 없어.","start":822.615,"end":824.051},{"id":209,"en":"Can you watch my bag for a moment?","ko":"잠깐 제 가방 좀 봐 주실래요?","start":826.838,"end":828.332},{"id":210,"en":"It's not your fault.","ko":"네 잘못 아니야.","start":831.131,"end":832.496},{"id":211,"en":"I'm glad you like it.","ko":"좋아해서 다행이네.","start":835.285,"end":836.454},{"id":212,"en":"I had a good time with my family.","ko":"가족들이랑 좋은 시간 보냈어요.","start":839.258,"end":840.525},{"id":213,"en":"Why don't we just rest at home?","ko":"우리 그냥 집에서 쉴까?","start":843.326,"end":844.695},{"id":214,"en":"I've got your back.","ko":"내가 있잖아.","start":847.498,"end":848.64},{"id":215,"en":"She is so mean.","ko":"그녀는 진짜 못됐어.","start":851.435,"end":853.78},{"id":216,"en":"I'm anxious about my future.","ko":"내 미래가 불안해.","start":856.577,"end":858.206},{"id":217,"en":"My father is an easygoing person.","ko":"우리 아빠는 되게 느긋한 사람이야.","start":861.0,"end":863.365},{"id":218,"en":"My mother is a considerate person.","ko":"우리 엄마는 배려심 있는 사람이야.","start":866.17,"end":868.398},{"id":219,"en":"Are you introverted or extroverted?","ko":"내향적이세요, 외향적이세요?","start":871.209,"end":873.518},{"id":220,"en":"I'm sorry I'm late.","ko":"늦어서 죄송해요.","start":876.314,"end":877.479},{"id":221,"en":"It's so rewarding.","ko":"너무 보람차.","start":880.251,"end":881.655},{"id":222,"en":"See you on Tuesday.","ko":"화요일에 보자.","start":884.462,"end":885.349},{"id":223,"en":"I will turn 30 this May.","ko":"5월에 30살이 돼요.","start":888.151,"end":889.852},{"id":224,"en":"Take it off.","ko":"이것 좀 벗어(떼).","start":892.65,"end":893.513},{"id":225,"en":"I don't think I can do it.","ko":"나 못 할 거 같아.","start":896.312,"end":897.652},{"id":226,"en":"Will you come to the party?","ko":"파티에 올래?","start":900.458,"end":901.701},{"id":227,"en":"I can't make it to the party.","ko":"파티에 못 가.","start":904.494,"end":906.024},{"id":228,"en":"I ruined everything.","ko":"내가 망쳤어.","start":908.825,"end":910.14},{"id":229,"en":"I was disappointed with the result.","ko":"결과가 실망스러워.","start":912.945,"end":914.907},{"id":230,"en":"No matter what, I will.","ko":"뭐가 됐든 난 할 거야.","start":917.706,"end":919.304},{"id":231,"en":"I wanna lie down on the bed.","ko":"침대에 눕고 싶다.","start":922.109,"end":923.508},{"id":232,"en":"I think I should talk to him.","ko":"내 생각엔 그랑 대화를 해 봐야겠어.","start":926.302,"end":927.684},{"id":233,"en":"Could you take a picture of me?","ko":"사진 좀 찍어 주실 수 있나요?","start":930.53,"end":931.894},{"id":234,"en":"I swept the floor.","ko":"바닥을 쓸었어.","start":934.7,"end":936.045},{"id":235,"en":"Can you vacuum the floor?","ko":"청소기 좀 돌려줄 수 있어?","start":938.847,"end":940.135},{"id":236,"en":"I'm going downstairs.","ko":"내려가고 있는 중이야.","start":942.938,"end":943.983},{"id":237,"en":"Come upstairs.","ko":"위층으로 올라와.","start":946.783,"end":948.074},{"id":238,"en":"I think I got lost.","ko":"길을 잃은 거 같은데.","start":950.868,"end":952.63},{"id":239,"en":"Feel free to ask me anything.","ko":"뭐든지 편하게 물어봐.","start":955.42,"end":957.35},{"id":240,"en":"It's getting better and better.","ko":"점점 나아지고 있어.","start":960.158,"end":961.781},{"id":241,"en":"I hope you get better soon.","ko":"빨리 나았으면 좋겠어.","start":964.587,"end":965.999},{"id":242,"en":"That looks good on you.","ko":"그거 잘 어울린다.","start":968.799,"end":969.891},{"id":243,"en":"I will have the pasta.","ko":"저는 파스타 먹을게요.","start":972.693,"end":973.96},{"id":244,"en":"I'm getting used to it.","ko":"점점 익숙해지고 있어.","start":976.762,"end":977.808},{"id":245,"en":"What do you recommend?","ko":"추천하시는 거 있나요?","start":980.614,"end":981.781},{"id":246,"en":"That was so close.","ko":"아, 아깝다.","start":984.581,"end":986.095},{"id":247,"en":"It will be ready in 10 minutes.","ko":"10분이면 준비돼요.","start":988.891,"end":990.572},{"id":248,"en":"Do you need anything else?","ko":"더 필요한 거 있으세요?","start":993.369,"end":994.484},{"id":249,"en":"Let me double-check.","ko":"한 번 더 확인해 볼게요.","start":997.286,"end":998.454},{"id":250,"en":"Do you have this in a larger size?","ko":"이거 큰 사이즈 있어요?","start":1001.252,"end":1002.861},{"id":251,"en":"Knock it off.","ko":"그만둬.","start":1005.658,"end":1006.707},{"id":252,"en":"I don't buy it.","ko":"안 속아.","start":1009.509,"end":1010.629},{"id":253,"en":"I didn't know that.","ko":"몰랐어.","start":1013.433,"end":1014.11},{"id":254,"en":"You did a pretty good job.","ko":"너 되게 잘했는데?","start":1016.915,"end":1018.335},{"id":255,"en":"Don't cut in line.","ko":"새치기하지 마세요.","start":1021.139,"end":1022.163},{"id":256,"en":"Why?","ko":"굳이 왜?","start":1024.966,"end":1025.649},{"id":257,"en":"I wrote a letter to her.","ko":"그녀에게 편지를 썼어.","start":1028.448,"end":1029.797},{"id":258,"en":"It's on me.","ko":"내가 쏠게.","start":1032.592,"end":1033.19},{"id":259,"en":"I'm on it.","ko":"내가 할게.","start":1035.992,"end":1036.56},{"id":260,"en":"I'm off.","ko":"간다.","start":1039.363,"end":1039.92},{"id":261,"en":"I'm working on it.","ko":"노력하고 있는 중이야.","start":1042.708,"end":1044.217},{"id":262,"en":"Hang in there.","ko":"힘내.","start":1047.002,"end":1047.681},{"id":263,"en":"How is it going?","ko":"어떻게 돼가고 있어?","start":1050.479,"end":1051.217},{"id":264,"en":"Everything is going well.","ko":"잘 진행되고 있어.","start":1054.024,"end":1055.305},{"id":265,"en":"Just give it a shot.","ko":"그냥 해 봐.","start":1058.106,"end":1059.462},{"id":266,"en":"I'm thinking of working out.","ko":"운동할까 생각 중이야.","start":1062.254,"end":1063.688},{"id":267,"en":"Just in case.","ko":"만약에 대비해서.","start":1066.494,"end":1067.785},{"id":268,"en":"Hold on.","ko":"잠깐만.","start":1070.558,"end":1071.25},{"id":269,"en":"Do you have any plans for today?","ko":"오늘 무슨 약속 있어?","start":1074.05,"end":1075.225},{"id":270,"en":"Nothing comes to mind.","ko":"생각나는 게 없는데.","start":1078.026,"end":1079.335},{"id":271,"en":"I've been into running lately.","ko":"최근에 러닝에 빠졌어.","start":1082.125,"end":1083.477},{"id":272,"en":"I rarely eat breakfast.","ko":"나 아침은 거의 안 먹어.","start":1086.26,"end":1087.936},{"id":273,"en":"Nothing in particular.","ko":"딱히 별거 없어.","start":1090.728,"end":1091.884},{"id":274,"en":"I drink beer every once in a while.","ko":"가끔 맥주 마셔.","start":1094.688,"end":1096.15},{"id":275,"en":"Which do you prefer?","ko":"뭐가 더 좋아?","start":1098.956,"end":1099.949},{"id":276,"en":"What are you into these days?","ko":"요즘에 뭐에 관심 있어?","start":1102.749,"end":1104.206},{"id":277,"en":"What do you do for fun?","ko":"취미가 뭐예요?","start":1107.014,"end":1107.9},{"id":278,"en":"I do Pilates regularly.","ko":"저는 규칙적으로 필라테스를 해요.","start":1110.71,"end":1112.338},{"id":279,"en":"Time's up.","ko":"시간 다 됐어요.","start":1115.143,"end":1115.651},{"id":280,"en":"I know what you mean.","ko":"무슨 말 하는지 알아.","start":1118.457,"end":1119.507},{"id":281,"en":"Are you up for it?","ko":"너도 할래?","start":1122.305,"end":1123.035},{"id":282,"en":"I can't this time.","ko":"이번에는 안 돼.","start":1125.848,"end":1127.139},{"id":283,"en":"I'm shy around new people.","ko":"저 낯을 가려요.","start":1129.941,"end":1131.943},{"id":284,"en":"Are you free on Thursday?","ko":"목요일에 시간 돼?","start":1134.749,"end":1135.682},{"id":285,"en":"Let's take a break.","ko":"좀 쉬자.","start":1138.49,"end":1139.393},{"id":286,"en":"I got you a coffee.","ko":"커피 사 왔어.","start":1142.182,"end":1143.138},{"id":287,"en":"Can you get me the pen?","ko":"펜 좀 줄래?","start":1145.937,"end":1146.822},{"id":288,"en":"I've lost some weight.","ko":"살이 좀 빠졌어.","start":1149.622,"end":1150.554},{"id":289,"en":"I wanna put on some weight.","ko":"살찌고 싶다.","start":1153.355,"end":1154.704},{"id":290,"en":"It's confusing.","ko":"복잡해.","start":1157.5,"end":1158.362},{"id":291,"en":"I was waiting for you.","ko":"너 기다리고 있었어.","start":1161.168,"end":1162.354},{"id":292,"en":"Keep up the good work.","ko":"그대로만 계속해.","start":1165.159,"end":1166.22},{"id":293,"en":"It's popular these days.","ko":"이게 요즘 유행이야.","start":1169.019,"end":1170.545},{"id":294,"en":"Why didn't you tell me earlier?","ko":"왜 일찍 안 말했어?","start":1173.344,"end":1174.909},{"id":295,"en":"I feel like eating something sweet.","ko":"뭔가 단 게 당기는데, 진짜로.","start":1177.714,"end":1179.602},{"id":296,"en":"I wouldn't.","ko":"난 안 그럴 거야.","start":1182.396,"end":1182.921},{"id":297,"en":"I can't afford it.","ko":"그럴 여유가 없어.","start":1185.727,"end":1186.772},{"id":298,"en":"I knew you'd make it.","ko":"해낼 줄 알았어.","start":1189.575,"end":1190.57}];
+
+  var TOTAL = SENTENCES.length;
+  var LAST_END = SENTENCES[TOTAL - 1].end;
+  var byId = new Map();
+  var idxById = new Map();
+  for (var i = 0; i < TOTAL; i++) {
+    byId.set(SENTENCES[i].id, SENTENCES[i]);
+    idxById.set(SENTENCES[i].id, i);
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var focusCard = $('focusCard'), focusText = $('focusText');
+  var fNum = $('fNum'), fTotal = $('fTotal'), fRemain = $('fRemain');
+  var fEn = $('fEn'), fKo = $('fKo'), fKoHint = $('fKoHint');
+  var fPct = $('fPct'), seekEl = $('seek'), tCur = $('tCur'), tTot = $('tTot');
+  var prevBtn = $('prevBtn'), playBtn = $('playBtn'), nextBtn = $('nextBtn');
+  var speedBtn = $('speedBtn'), speedLabel = $('speedLabel');
+  var repeatBtn = $('repeatBtn'), koBtn = $('koBtn'), favBtn = $('favBtn'), doneBtn = $('doneBtn');
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var nLearning = $('nLearning'), nFav = $('nFav'), nDone = $('nDone');
+  var searchInput = $('searchInput'), searchClear = $('searchClear');
+  var onlyBtn = $('onlyBtn'), resultCountEl = $('resultCount');
+  var restoreBar = $('restoreBar'), listEl = $('list');
+  var toast = $('toast'), toastMsg = $('toastMsg'), toastAct = $('toastAct');
+  var audio = $('audio');
+
+  /* ---------- inline svg icons (no external sprite, no network) ---------- */
+  var ICONS = {
+    play: '<path d="M8 5.4v13.2a.9.9 0 0 0 1.37.77l10.4-6.6a.9.9 0 0 0 0-1.54L9.37 4.63A.9.9 0 0 0 8 5.4Z" fill="currentColor" stroke="none"/>',
+    pause: '<rect x="6.4" y="4.8" width="3.9" height="14.4" rx="1.3" fill="currentColor" stroke="none"/><rect x="13.7" y="4.8" width="3.9" height="14.4" rx="1.3" fill="currentColor" stroke="none"/>',
+    prev: '<path d="M6.5 5.5v13"/><path d="M18.5 6.2v11.6L9 12z"/>',
+    next: '<path d="M17.5 5.5v13"/><path d="M5.5 6.2v11.6L15 12z"/>',
+    repeat: '<path d="m17 2.5 3.5 3.5L17 9.5"/><path d="M3.5 11V10a4 4 0 0 1 4-4h13"/><path d="m7 21.5-3.5-3.5L7 14.5"/><path d="M20.5 13v1a4 4 0 0 1-4 4h-13"/>',
+    star: '<path d="M12 3.2l2.66 5.4 5.96.87-4.31 4.2 1.02 5.93L12 16.8l-5.33 2.8 1.02-5.93-4.31-4.2 5.96-.87L12 3.2Z"/>',
+    check: '<path d="M20 6.5 9.5 17 4 11.5"/>',
+    chevron: '<path d="m6 9.5 6 6 6-6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 4.9-5.2"/>',
+    restore: '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/>'
+  };
+  function icon(name) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+    return tpl.content.firstElementChild;
+  }
+
+  /* ---------- storage helpers ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function truthy(v) { return v !== null && v !== '0' && v !== 'false' && v !== ''; }
+  var store = {
+    get: function (k, d) { try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  /* ---------- saved learning state: done_<id> and fav_<id> keys ---------- */
+  var doneSet = new Set();
+  var favSet = new Set();
+  function readDone() {
+    doneSet.clear();
+    for (var i = 0; i < TOTAL; i++) {
+      var id = SENTENCES[i].id;
+      if (truthy(lsGet('done_' + id))) doneSet.add(id);
+    }
+  }
+  function readFav() {
+    favSet.clear();
+    for (var i = 0; i < TOTAL; i++) {
+      var id = SENTENCES[i].id;
+      if (truthy(lsGet('fav_' + id))) favSet.add(id);
+    }
+  }
+  function setDone(id, on) {
+    if (on) { lsSet('done_' + id, '1'); doneSet.add(id); }
+    else { lsDel('done_' + id); doneSet.delete(id); }
+  }
+  function setFav(id, on) {
+    if (on) { lsSet('fav_' + id, '1'); favSet.add(id); }
+    else { lsDel('fav_' + id); favSet.delete(id); }
+  }
+  readDone();
+  readFav();
+
+  /* ---------- per-device ui state (sessionStorage) ---------- */
+  var SPEEDS = [0.8, 1.0, 1.2];
+  var speed = parseFloat(store.get('speed', '1'));
+  if (SPEEDS.indexOf(speed) < 0) speed = 1;
+  var repeatOn = store.get('repeat', '0') === '1';
+  var showKo = store.get('showKo', '1') !== '0';
+  var onlyUndone = store.get('onlyUndone', '1') !== '0';
+  var tab = store.get('tab', 'learning');
+  if (tab !== 'learning' && tab !== 'fav' && tab !== 'done') tab = 'learning';
+  var query = '';
+  var confirmingAll = false;
+  var peekOn = false, peekTimer = null;
+
+  function firstUndoneId() {
+    for (var i = 0; i < TOTAL; i++) if (!doneSet.has(SENTENCES[i].id)) return SENTENCES[i].id;
+    return null;
+  }
+  function nextUndoneAfter(id) {
+    var idx = idxById.get(id);
+    if (idx === undefined) return null;
+    for (var i = idx + 1; i < TOTAL; i++) if (!doneSet.has(SENTENCES[i].id)) return SENTENCES[i];
+    return null;
+  }
+  function prevNextTarget(dir) {
+    var idx = idxById.get(curId);
+    if (idx === undefined) return null;
+    for (var i = idx + dir; i >= 0 && i < TOTAL; i += dir) {
+      var s = SENTENCES[i];
+      if (onlyUndone && doneSet.has(s.id)) continue;
+      return s;
+    }
+    return null;
+  }
+
+  var savedCur = parseInt(store.get('curId', '0'), 10);
+  var curId = (savedCur && byId.has(savedCur)) ? savedCur : (firstUndoneId() || 1);
+  var lastLocId = curId;
+
+  /* ---------- small helpers ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function pad3(n) { n = String(n); while (n.length < 3) n = '0' + n; return n; }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null, toastHideTimer = null;
+  function showToast(msg, actionLabel, actionFn, ms) {
+    clearTimeout(toastTimer);
+    clearTimeout(toastHideTimer);
+    toastMsg.textContent = msg;
+    if (actionLabel && actionFn) {
+      toastAct.hidden = false;
+      toastAct.textContent = actionLabel;
+      toastAct.onclick = function () { hideToast(); actionFn(); };
+    } else {
+      toastAct.hidden = true;
+      toastAct.onclick = null;
+    }
+    toast.hidden = false;
+    requestAnimationFrame(function () { toast.classList.add('on'); });
+    toastTimer = setTimeout(hideToast, ms || (actionLabel ? 5000 : 2600));
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toast.classList.remove('on');
+    toastHideTimer = setTimeout(function () { toast.hidden = true; }, 200);
+  }
+
+  /* ---------- focus card ---------- */
+  function applyKo() {
+    var visible = showKo || peekOn;
+    fKo.hidden = !visible;
+    fKoHint.hidden = visible;
+    focusText.classList.toggle('peek', !showKo && peekOn);
+    koBtn.setAttribute('aria-pressed', showKo ? 'true' : 'false');
+  }
+  function applyFav() {
+    var on = favSet.has(curId);
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var svg = favBtn.querySelector('svg');
+    if (svg) svg.classList.toggle('fill', on);
+  }
+  function renderFocus() {
+    var s = byId.get(curId);
+    fNum.textContent = pad3(s.id);
+    fTotal.textContent = String(TOTAL);
+    var remain = TOTAL - doneSet.size;
+    fRemain.textContent = (doneSet.has(s.id) ? '완료한 문장 · ' : '') + '남은 ' + remain;
+    fEn.textContent = s.en;
+    fKo.textContent = s.ko;
+    applyKo();
+    applyFav();
+  }
+  function syncCurrentRow() {
+    var rows = listEl.querySelectorAll('.row');
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var isCur = Number(r.dataset.id) === curId;
+      r.classList.toggle('is-current', isCur);
+      var main = r.querySelector('.row-main');
+      if (main) main.setAttribute('aria-current', isCur ? 'true' : 'false');
+    }
+  }
+
+  /* ---------- controls state ---------- */
+  function applySpeed() {
+    speedLabel.textContent = speed.toFixed(1) + 'x 속도';
+    speedBtn.setAttribute('aria-label', '재생 속도 ' + speed.toFixed(1) + '배, 눌러서 바꾸기');
+  }
+  function applyRepeat() { repeatBtn.setAttribute('aria-pressed', repeatOn ? 'true' : 'false'); }
+  function applyOnly() { onlyBtn.setAttribute('aria-checked', onlyUndone ? 'true' : 'false'); }
+  function applyTabs() {
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].setAttribute('aria-selected', tabBtns[i].dataset.tab === tab ? 'true' : 'false');
+    }
+  }
+  function updateCounts() {
+    nLearning.textContent = String(TOTAL - doneSet.size);
+    nFav.textContent = String(favSet.size);
+    nDone.textContent = String(doneSet.size);
+  }
+
+  /* ---------- list ---------- */
+  function visibleItems() {
+    var q = query.trim().toLowerCase().replace(/^#/, '').replace(/번$/, '');
+    var isNum = /^\d+$/.test(q);
+    var out = [];
+    for (var i = 0; i < TOTAL; i++) {
+      var s = SENTENCES[i];
+      var isDone = doneSet.has(s.id);
+      if (tab === 'learning' && isDone) continue;
+      if (tab === 'fav' && !favSet.has(s.id)) continue;
+      if (tab === 'done' && !isDone) continue;
+      if (q) {
+        var hit = (isNum && String(s.id).indexOf(q) === 0) ||
+          s.en.toLowerCase().indexOf(q) >= 0 ||
+          s.ko.toLowerCase().indexOf(q) >= 0;
+        if (!hit) continue;
+      }
+      out.push(s);
+    }
+    return out;
+  }
+
+  function buildRow(s) {
+    var wrap = el('div', 'row');
+    wrap.dataset.id = String(s.id);
+    if (s.id === curId) wrap.classList.add('is-current');
+
+    var main = el('button', 'row-main');
+    main.type = 'button';
+    main.dataset.pick = String(s.id);
+    main.setAttribute('aria-label', s.id + '번 문장 선택: ' + s.en);
+    if (s.id === curId) main.setAttribute('aria-current', 'true');
+    main.appendChild(el('span', 'row-num', pad3(s.id)));
+
+    var txt = el('span', 'row-txt');
+    txt.appendChild(el('span', 'row-en', s.en));
+    txt.appendChild(el('span', 'row-ko', s.ko));
+    main.appendChild(txt);
+
+    var flag = el('span', 'row-flag');
+    if (favSet.has(s.id)) {
+      var st = icon('star');
+      st.classList.add('fill', 'row-star');
+      flag.appendChild(st);
+    }
+    flag.appendChild(el('span', 'now-tag', '듣는 중'));
+    main.appendChild(flag);
+    wrap.appendChild(main);
+
+    if (tab === 'done') {
+      var rst = el('button', 'row-restore', '복구');
+      rst.type = 'button';
+      rst.dataset.restore = String(s.id);
+      rst.setAttribute('aria-label', s.id + '번 문장 복구');
+      wrap.appendChild(rst);
+    }
+    return wrap;
+  }
+
+  function emptyState() {
+    var name = 'search', title = '검색 결과가 없어요', sub = '번호나 다른 단어로 다시 찾아보세요.';
+    if (!query.trim()) {
+      if (tab === 'learning') {
+        name = 'checkCircle'; title = '모든 문장을 마쳤어요'; sub = '완료됨 탭에서 언제든 복구할 수 있어요.';
+      } else if (tab === 'fav') {
+        name = 'star'; title = '즐겨찾기한 문장이 없어요'; sub = '카드의 즐겨찾기를 누르면 여기에 모여요.';
+      } else {
+        name = 'checkCircle'; title = '완료한 문장이 없어요'; sub = '학습 완료를 누른 문장이 여기에 모여요.';
+      }
+    }
+    var box = el('div', 'empty');
+    var ic = icon(name);
+    ic.classList.add('empty-ico');
+    box.appendChild(ic);
+    box.appendChild(el('p', 'empty-t', title));
+    box.appendChild(el('p', 'empty-s', sub));
+    return box;
+  }
+
+  function renderList() {
+    var items = visibleItems();
+    listEl.innerHTML = '';
+    if (!items.length) {
+      listEl.appendChild(emptyState());
+    } else {
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < items.length; i++) frag.appendChild(buildRow(items[i]));
+      listEl.appendChild(frag);
+    }
+    resultCountEl.textContent = items.length + '문장';
+  }
+
+  function renderRestoreBar() {
+    restoreBar.innerHTML = '';
+    if (tab !== 'done' || doneSet.size === 0) { restoreBar.hidden = true; return; }
+    restoreBar.hidden = false;
+    var n = doneSet.size;
+    if (!confirmingAll) {
+      var row = el('div', 'restore-row');
+      var cap = el('span', 'restore-cap');
+      cap.appendChild(document.createTextNode('완료된 '));
+      cap.appendChild(el('b', '', String(n)));
+      cap.appendChild(document.createTextNode('문장'));
+      var btn = el('button', 'btn btn-ghost', '전체 복구');
+      btn.type = 'button';
+      btn.dataset.action = 'ask-restore-all';
+      row.appendChild(cap);
+      row.appendChild(btn);
+      restoreBar.appendChild(row);
+    } else {
+      var box = el('div', 'restore-confirm');
+      box.appendChild(el('p', '', '완료된 ' + n + '문장을 모두 학습 중으로 되돌릴까요?'));
+      var row2 = el('div', 'restore-actions');
+      var cancel = el('button', 'btn btn-ghost', '취소');
+      cancel.type = 'button';
+      cancel.dataset.action = 'cancel-restore-all';
+      var ok = el('button', 'btn btn-solid', '전체 복구');
+      ok.type = 'button';
+      ok.dataset.action = 'confirm-restore-all';
+      row2.appendChild(cancel);
+      row2.appendChild(ok);
+      box.appendChild(row2);
+      restoreBar.appendChild(box);
+    }
+  }
+
+  function renderAll() {
+    updateCounts();
+    applyTabs();
+    renderRestoreBar();
+    renderList();
+    renderFocus();
+  }
+
+  /* ---------- audio ---------- */
+  var seekDragging = false;
+  var bootCued = false;
+  var rafId = null;
+
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function totalTime() {
+    return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : LAST_END;
+  }
+  function cueTime(s) { return Math.max(0, s.start + 0.001); }
+  function locate(t) {
+    var lo = 0, hi = TOTAL - 1, ans = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (SENTENCES[mid].start <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    return SENTENCES[ans];
+  }
+  var lastMax = 0;
+  function updateProgress(t) {
+    var d = totalTime();
+    if (Math.abs(d - lastMax) > 0.01) { seekEl.max = String(d); lastMax = d; }
+    var tt = Math.max(0, Math.min(t || 0, d));
+    var p = d > 0 ? tt / d : 0;
+    seekEl.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+    if (!seekDragging) seekEl.value = String(tt);
+    tCur.textContent = fmt(tt);
+    tTot.textContent = fmt(d);
+    fPct.textContent = Math.floor(p * 100) + '%';
+  }
+  function seekTo(t) {
+    t = Math.max(0, Math.min(t, totalTime()));
+    try { audio.currentTime = t; } catch (e) {}
+    updateProgress(t);
+  }
+  function syncPlayUI() {
+    var playing = !audio.paused;
+    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    playBtn.innerHTML = '';
+    playBtn.appendChild(icon(playing ? 'pause' : 'play'));
+    ensureLoop();
+  }
+
+  function onPlayBtn() {
+    if (!audio.paused) { audio.pause(); return; }
+    var s = byId.get(curId);
+    var t = audio.currentTime || 0;
+    if (t < s.start - 0.25 || t >= s.end + 0.4) {
+      try { audio.currentTime = cueTime(s); } catch (e) {}
+    }
+    audio.playbackRate = speed;
+    var p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { showToast('재생을 시작하지 못했어요'); });
+    }
+  }
+
+  function tick() {
+    if (audio.paused || seekDragging) return;
+    var t = audio.currentTime;
+    var s = byId.get(curId);
+
+    if (repeatOn) {
+      if (t >= s.end + 0.16 || t < s.start - 0.5) {
+        try { audio.currentTime = cueTime(s); } catch (e) {}
+      }
+      updateProgress(audio.currentTime);
+      return;
+    }
+
+    var loc = locate(t);
+    if (loc.id !== lastLocId) {
+      if (onlyUndone && doneSet.has(loc.id)) {
+        var nx = nextUndoneAfter(loc.id);
+        if (nx) {
+          curId = nx.id; lastLocId = nx.id; store.set('curId', String(curId));
+          try { audio.currentTime = cueTime(nx); } catch (e) {}
+          renderFocus(); syncCurrentRow();
+          updateProgress(audio.currentTime);
+          return;
+        }
+        audio.pause();
+        updateProgress(t);
+        showToast('미완료 문장을 모두 들었어요');
+        return;
+      }
+      curId = loc.id; lastLocId = loc.id; store.set('curId', String(curId));
+      renderFocus(); syncCurrentRow();
+    }
+    updateProgress(t);
+  }
+  function frame() {
+    rafId = null;
+    if (audio.paused) return;
+    tick();
+    if (!audio.paused) rafId = requestAnimationFrame(frame);
+  }
+  function ensureLoop() {
+    if (rafId === null && !audio.paused) rafId = requestAnimationFrame(frame);
+  }
+
+  function skip(dir) {
+    var target = prevNextTarget(dir);
+    if (!target) {
+      showToast(dir < 0 ? '처음 문장이에요' : '마지막 문장이에요', null, null, 1600);
+      return;
+    }
+    curId = target.id; lastLocId = target.id; store.set('curId', String(curId));
+    seekTo(cueTime(target));
+    renderFocus(); syncCurrentRow();
+  }
+
+  function completeCurrent() {
+    var id = curId;
+    if (doneSet.has(id)) {
+      showToast('이미 완료한 문장이에요 · 완료됨 탭에서 복구할 수 있어요');
+      return;
+    }
+    var wasPlaying = !audio.paused;
+    setDone(id, true);
+    var first = firstUndoneId();
+    var nxt = nextUndoneAfter(id) || (first ? byId.get(first) : null);
+    if (!nxt) {
+      audio.pause();
+      renderAll();
+      updateProgress(audio.currentTime);
+      showToast('모든 문장을 마쳤어요!', '실행 취소', function () { undoDone(id); });
+      return;
+    }
+    curId = nxt.id; lastLocId = nxt.id; store.set('curId', String(curId));
+    seekTo(cueTime(nxt));
+    renderAll();
+    if (wasPlaying) {
+      audio.playbackRate = speed;
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    showToast(id + '번 완료 · 목록에서 지웠어요', '실행 취소', function () { undoDone(id); });
+  }
+  function undoDone(id) {
+    setDone(id, false);
+    renderAll();
+    showToast(id + '번 문장을 되돌렸어요', null, null, 1800);
+  }
+
+  /* ---------- events: audio ---------- */
+  audio.addEventListener('play', function () {
+    if (audio.playbackRate !== speed) audio.playbackRate = speed;
+    syncPlayUI();
+  });
+  audio.addEventListener('pause', function () {
+    syncPlayUI();
+    updateProgress(audio.currentTime);
+  });
+  audio.addEventListener('ended', function () {
+    syncPlayUI();
+    updateProgress(totalTime());
+    showToast('재생을 마쳤어요', null, null, 1800);
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (audio.paused) updateProgress(audio.currentTime);
+    else if (rafId === null) tick();
+  });
+  audio.addEventListener('loadedmetadata', function () {
+    audio.playbackRate = speed;
+    audio.defaultPlaybackRate = speed;
+    if (!bootCued) {
+      bootCued = true;
+      try { audio.currentTime = cueTime(byId.get(curId)); } catch (e) {}
+    }
+    updateProgress(audio.currentTime);
+  });
+  audio.addEventListener('error', function () { showToast('오디오를 불러오지 못했어요'); });
+
+  /* ---------- events: focus card ---------- */
+  playBtn.addEventListener('click', onPlayBtn);
+  prevBtn.addEventListener('click', function () { skip(-1); });
+  nextBtn.addEventListener('click', function () { skip(1); });
+
+  focusText.addEventListener('click', function () {
+    if (showKo) return;
+    peekOn = true;
+    applyKo();
+    clearTimeout(peekTimer);
+    peekTimer = setTimeout(function () { peekOn = false; applyKo(); }, 2600);
+  });
+  focusText.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      if (showKo) return;
+      ev.preventDefault();
+      focusText.click();
+    }
+  });
+
+  seekEl.addEventListener('pointerdown', function () { seekDragging = true; });
+  seekEl.addEventListener('touchstart', function () { seekDragging = true; }, { passive: true });
+  seekEl.addEventListener('mousedown', function () { seekDragging = true; });
+  function endSeek() { seekDragging = false; }
+  seekEl.addEventListener('pointerup', endSeek);
+  seekEl.addEventListener('pointercancel', endSeek);
+  seekEl.addEventListener('touchend', endSeek);
+  seekEl.addEventListener('touchcancel', endSeek);
+  window.addEventListener('pointerup', endSeek);
+  seekEl.addEventListener('input', function () {
+    var t = parseFloat(seekEl.value) || 0;
+    try { audio.currentTime = t; } catch (e) {}
+    var loc = locate(t);
+    lastLocId = loc.id;
+    if (loc.id !== curId) {
+      curId = loc.id; store.set('curId', String(curId));
+      renderFocus(); syncCurrentRow();
+    }
+    updateProgress(t);
+  });
+  seekEl.addEventListener('change', function () {
+    seekDragging = false;
+    var t = parseFloat(seekEl.value) || 0;
+    try { audio.currentTime = t; } catch (e) {}
+    var loc = locate(t);
+    curId = loc.id; lastLocId = loc.id; store.set('curId', String(curId));
+    renderFocus(); syncCurrentRow(); updateProgress(t);
+  });
+
+  speedBtn.addEventListener('click', function () {
+    var i = SPEEDS.indexOf(speed);
+    speed = SPEEDS[(i + 1) % SPEEDS.length];
+    audio.playbackRate = speed;
+    audio.defaultPlaybackRate = speed;
+    store.set('speed', String(speed));
+    applySpeed();
+  });
+  repeatBtn.addEventListener('click', function () {
+    repeatOn = !repeatOn;
+    store.set('repeat', repeatOn ? '1' : '0');
+    applyRepeat();
+    if (repeatOn && !audio.paused) tick();
+  });
+  koBtn.addEventListener('click', function () {
+    showKo = !showKo;
+    store.set('showKo', showKo ? '1' : '0');
+    peekOn = false;
+    clearTimeout(peekTimer);
+    applyKo();
+  });
+  favBtn.addEventListener('click', function () {
+    var id = curId;
+    var adding = !favSet.has(id);
+    setFav(id, adding);
+    applyFav();
+    updateCounts();
+    renderList();
+  });
+  doneBtn.addEventListener('click', completeCurrent);
+
+  /* ---------- events: tabs, search, list ---------- */
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var t = btn.dataset.tab;
+        if (t === tab) return;
+        tab = t;
+        store.set('tab', tab);
+        confirmingAll = false;
+        renderAll();
+      });
+    })(tabBtns[ti]);
+  }
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function () {
+    query = searchInput.value || '';
+    searchClear.hidden = query.length === 0;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderList, 70);
+  });
+  searchClear.addEventListener('click', function () {
+    searchInput.value = '';
+    query = '';
+    searchClear.hidden = true;
+    renderList();
+    try { searchInput.focus(); } catch (e) {}
+  });
+
+  onlyBtn.addEventListener('click', function () {
+    onlyUndone = !onlyUndone;
+    store.set('onlyUndone', onlyUndone ? '1' : '0');
+    applyOnly();
+  });
+
+  listEl.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var restore = t.closest('[data-restore]');
+    if (restore) {
+      var rid = Number(restore.dataset.restore);
+      setDone(rid, false);
+      renderAll();
+      showToast(rid + '번 문장을 복구했어요', null, null, 2000);
+      return;
+    }
+    var pick = t.closest('[data-pick]');
+    if (pick) {
+      var pid = Number(pick.dataset.pick);
+      curId = pid; lastLocId = pid; store.set('curId', String(pid));
+      seekTo(cueTime(byId.get(pid)));
+      renderFocus(); syncCurrentRow();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      focusCard.classList.remove('pulse');
+      void focusCard.offsetWidth;
+      focusCard.classList.add('pulse');
+    }
+  });
+
+  restoreBar.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var act = t.closest('[data-action]');
+    if (!act) return;
+    var action = act.dataset.action;
+    if (action === 'ask-restore-all') {
+      confirmingAll = true;
+      renderRestoreBar();
+    } else if (action === 'cancel-restore-all') {
+      confirmingAll = false;
+      renderRestoreBar();
+    } else if (action === 'confirm-restore-all') {
+      var ids = Array.from(doneSet);
+      for (var i = 0; i < ids.length; i++) lsDel('done_' + ids[i]);
+      doneSet.clear();
+      confirmingAll = false;
+      renderAll();
+      showToast(ids.length + '문장을 모두 복구했어요');
+    }
+  });
+
+  window.addEventListener('storage', function (ev) {
+    if (!ev.key) return;
+    if (ev.key.indexOf('done_') === 0) { readDone(); renderAll(); }
+    else if (ev.key.indexOf('fav_') === 0) { readFav(); renderAll(); }
+  });
+
+  /* ---------- boot ---------- */
+  prevBtn.appendChild(icon('prev'));
+  nextBtn.appendChild(icon('next'));
+  speedBtn.appendChild(icon('chevron'));
+  repeatBtn.insertBefore(icon('repeat'), repeatBtn.firstChild);
+  favBtn.insertBefore(icon('star'), favBtn.firstChild);
+  doneBtn.insertBefore(icon('check'), doneBtn.firstChild);
+
+  audio.playbackRate = speed;
+  audio.defaultPlaybackRate = speed;
+  applySpeed();
+  applyRepeat();
+  applyOnly();
+  renderAll();
+  syncPlayUI();
+  updateProgress(cueTime(byId.get(curId)));
+})();
+</script>
+</body>
+</html>
