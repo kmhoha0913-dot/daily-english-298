@@ -305,6 +305,26 @@
   .focus-text.peek .ko{ animation:koPeek .22s ease-out; }
   @keyframes koPeek{ from{ opacity:0; transform:translateY(3px); } to{ opacity:1; transform:none; } }
 
+  /* ---------- 뜻만 보기 (영어 가림) ---------- */
+  .en-mask{
+    display:flex; flex-direction:column; align-items:flex-start; gap:4px; width:100%;
+    padding:14px 16px; border-radius:14px;
+    border:1.5px dashed var(--pill-on-line); background:var(--pill-bg); color:var(--ink-2);
+    text-align:left;
+  }
+  .en-mask:active{ transform:scale(.985); background:var(--pill-on); }
+  .en-mask-t{ font-size:16.5px; font-weight:750; line-height:1.25; color:var(--ink); }
+  .en-mask-s{ font-size:12.5px; font-weight:550; line-height:1.35; color:var(--muted); }
+  .en-hide{
+    display:inline-flex; align-items:center; min-height:44px; margin-top:2px; padding:10px 2px;
+    font-size:12.5px; font-weight:650; line-height:1.3; color:var(--muted);
+    text-decoration:underline; text-underline-offset:2px;
+  }
+  .focus-text.meaning-on .en{ cursor:pointer; }
+  .focus-text.meaning-masked .en{ display:none; }
+  .focus-text.meaning-masked .ko{ margin-top:14px; font-size:clamp(21px, 5.4vw, 28px); font-weight:750; line-height:1.25; color:var(--focus-ink); }
+  .focus-text.meaning-masked .ko-hint{ margin-top:10px; }
+
   .focus-bottom{ padding:18px 22px 22px; background:var(--card-bottom); }
   @media (max-width:420px){
     .focus-top{ padding:18px 18px 24px; }
@@ -312,8 +332,24 @@
   }
 
   .audio-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:13px; line-height:1.3; }
-  .audio-label{ font-weight:750; color:var(--ink); }
+  .audio-label{ font-weight:750; color:var(--ink); display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .pct{ font-weight:650; color:var(--muted); }
+  .rev-badge{
+    display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:999px;
+    background:var(--tag-bg); color:var(--tag-ink);
+    font-size:11px; font-weight:700; line-height:1; letter-spacing:-.01em; white-space:nowrap;
+  }
+
+  /* ---------- learning progress (미완료 기준) ---------- */
+  .lp{ margin:0 0 14px; }
+  .lp-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 6px; font-size:12.5px; font-weight:650; line-height:1.3; }
+  .lp-label{ color:var(--ink); font-weight:750; white-space:nowrap; }
+  .lp-sub{ margin-left:4px; font-size:11.5px; font-weight:550; color:var(--faint); }
+  .lp-val{ display:inline-flex; align-items:baseline; gap:6px; white-space:nowrap; color:var(--muted); }
+  .lp-val b{ color:var(--ink); font-size:14px; font-weight:800; letter-spacing:-.01em; }
+  .lp-rank{ font-size:12px; font-weight:600; color:var(--muted); }
+  .lp-track{ height:6px; border-radius:999px; background:var(--track); overflow:hidden; }
+  .lp-track i{ display:block; height:100%; width:0%; border-radius:999px; background:var(--seek-fill); transition:width .22s ease; }
 
   .seek{
     -webkit-appearance:none; appearance:none;
@@ -355,9 +391,9 @@
 
   .divider{ height:1px; background:var(--line); margin:0 0 16px; }
 
-  .pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pills{ display:flex; flex-wrap:wrap; gap:6px; }
   .pill{
-    height:44px; padding:0 15px; border-radius:999px;
+    height:44px; padding:0 12px; border-radius:999px;
     border:1px solid var(--pill-line); background:var(--pill-bg); color:var(--pill-ink);
     display:inline-flex; align-items:center; gap:7px;
     font-size:13.5px; font-weight:650; line-height:1; white-space:nowrap;
@@ -438,6 +474,14 @@
   .row-txt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
   .row-en{ font-size:14.5px; font-weight:650; line-height:1.3; color:var(--ink); word-break:normal; overflow-wrap:anywhere; }
   .row-ko{ font-size:12.5px; line-height:1.35; color:var(--muted); }
+  .row-en.is-masked{
+    display:inline-flex; align-items:center; align-self:flex-start; width:fit-content; height:26px; padding:0 10px;
+    border-radius:8px; border:1px dashed var(--pill-line); background:var(--field-bg);
+    font-size:12.5px; font-weight:600; color:var(--faint); cursor:pointer;
+  }
+  .row.is-meaning .row-ko{ font-size:14px; font-weight:650; line-height:1.35; color:var(--ink); }
+  .row.is-meaning.is-revealed .row-ko{ font-size:12.5px; font-weight:450; color:var(--muted); }
+  .row.is-meaning .row-en:not(.is-masked){ cursor:pointer; }
   .row-flag{ flex:none; display:flex; align-items:center; gap:5px; padding-left:4px; }
   .row-star{ width:15px; height:15px; color:var(--fav); }
   .now-tag{
@@ -539,14 +583,23 @@
       </div>
       <div class="focus-text" id="focusText" role="button" tabindex="0" aria-label="현재 문장. 뜻이 가려져 있을 때 누르면 잠깐 보입니다.">
         <p class="en" id="fEn"></p>
+        <button class="en-mask" id="enMaskBtn" type="button" hidden><span class="en-mask-t">탭해서 영어 확인</span><span class="en-mask-s">영어로 말해 본 뒤 눌러 보세요</span></button>
+        <button class="en-hide" id="enHideBtn" type="button" hidden>다시 가리기</button>
         <p class="ko" id="fKo"></p>
         <p class="ko-hint" id="fKoHint" hidden>카드를 누르면 뜻이 잠깐 보여요</p>
       </div>
     </div>
 
     <div class="focus-bottom">
+      <div class="lp" aria-label="학습 진행률">
+        <div class="lp-head">
+          <span class="lp-label">학습 진행<span class="lp-sub">미완료 기준</span></span>
+          <span class="lp-val"><b id="lpPct">0%</b><span class="lp-rank" id="lpRank">0 / 298</span></span>
+        </div>
+        <div class="lp-track" id="lpTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="미완료 학습 진행률"><i id="lpBar"></i></div>
+      </div>
       <div class="audio-head">
-        <span class="audio-label">오디오 재생</span>
+        <span class="audio-label">오디오 재생 <span class="rev-badge" id="revBadge" hidden>역순 재생 중</span></span>
         <span class="pct" id="fPct">0%</span>
       </div>
       <input class="seek" id="seek" type="range" min="0" max="1190.57" step="0.05" value="0" aria-label="오디오 재생 위치">
@@ -563,7 +616,9 @@
       <div class="pills" role="group" aria-label="학습 도구">
         <button class="pill" id="speedBtn" type="button"><span id="speedLabel">1.0x 속도</span></button>
         <button class="pill" id="repeatBtn" type="button" aria-pressed="false"><span>문장 반복</span></button>
+        <button class="pill" id="reverseBtn" type="button" aria-pressed="false"><span>뒤에서부터</span></button>
         <button class="pill" id="koBtn" type="button" aria-pressed="true">뜻 보기</button>
+        <button class="pill" id="meaningBtn" type="button" aria-pressed="false"><span>뜻만 보기</span></button>
         <button class="pill" id="favBtn" type="button" aria-pressed="false"><span id="favLabel">즐겨찾기</span></button>
         <button class="pill" id="doneBtn" type="button"><span>학습 완료</span></button>
       </div>
@@ -629,6 +684,9 @@
   var prevBtn = $('prevBtn'), playBtn = $('playBtn'), nextBtn = $('nextBtn');
   var speedBtn = $('speedBtn'), speedLabel = $('speedLabel');
   var repeatBtn = $('repeatBtn'), koBtn = $('koBtn'), favBtn = $('favBtn'), doneBtn = $('doneBtn');
+  var reverseBtn = $('reverseBtn'), revBadge = $('revBadge');
+  var meaningBtn = $('meaningBtn'), enMaskBtn = $('enMaskBtn'), enHideBtn = $('enHideBtn');
+  var lpPct = $('lpPct'), lpRank = $('lpRank'), lpBar = $('lpBar'), lpTrack = $('lpTrack');
   var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var nLearning = $('nLearning'), nFav = $('nFav'), nDone = $('nDone');
   var searchInput = $('searchInput'), searchClear = $('searchClear');
@@ -651,7 +709,9 @@
     chevron: '<path d="m6 9.5 6 6 6-6"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
     checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.4 2.4 4.9-5.2"/>',
-    restore: '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/>'
+    restore: '<path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/>',
+    reverseOrder: '<path d="M4 5.5h9"/><path d="M4 10.5h6.5"/><path d="M4 15.5h4"/><path d="M17 3.5v15"/><path d="m13.5 15 3.5 3.5 3.5-3.5"/>',
+    eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.2A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1"/><path d="M6.6 6.7A17 17 0 0 0 2 12s3.5 7 10 7a10.3 10.3 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
   };
   function icon(name) {
     var tpl = document.createElement('template');
@@ -707,6 +767,11 @@
   var repeatOn = store.get('repeat', '0') === '1';
   var showKo = store.get('showKo', '1') !== '0';
   var onlyUndone = store.get('onlyUndone', '1') !== '0';
+  var reverseOn = lsGet('play_reverse') === '1';
+  var meaningOnly = lsGet('meaning_only') === '1';
+  if (meaningOnly && !showKo) { showKo = true; store.set('showKo', '1'); }
+  var fEnRevealed = false, focusShownId = null;
+  var revealedIds = new Set();
   var tab = store.get('tab', 'learning');
   if (tab !== 'learning' && tab !== 'fav' && tab !== 'done') tab = 'learning';
   var query = '';
@@ -717,25 +782,50 @@
     for (var i = 0; i < TOTAL; i++) if (!doneSet.has(SENTENCES[i].id)) return SENTENCES[i].id;
     return null;
   }
-  function nextUndoneAfter(id) {
+
+  /* ---------- playback order (정순 / 역순) ---------- */
+  // dir: +1 = 재생 순서상 다음, -1 = 재생 순서상 이전. 역순이면 번호가 큰 쪽에서 작은 쪽으로 흐른다.
+  function orderStep(id, dir) {
     var idx = idxById.get(id);
     if (idx === undefined) return null;
-    for (var i = idx + 1; i < TOTAL; i++) if (!doneSet.has(SENTENCES[i].id)) return SENTENCES[i];
-    return null;
-  }
-  function prevNextTarget(dir) {
-    var idx = idxById.get(curId);
-    if (idx === undefined) return null;
-    for (var i = idx + dir; i >= 0 && i < TOTAL; i += dir) {
+    var step = reverseOn ? -dir : dir;
+    for (var i = idx + step; i >= 0 && i < TOTAL; i += step) {
       var s = SENTENCES[i];
       if (onlyUndone && doneSet.has(s.id)) continue;
       return s;
     }
     return null;
   }
+  // 학습완료 문장은 언제나 제외하고 재생 순서 방향으로 다음/이전 미완료 문장
+  function undoneStep(id, dir) {
+    var idx = idxById.get(id);
+    if (idx === undefined) return null;
+    var step = reverseOn ? -dir : dir;
+    for (var i = idx + step; i >= 0 && i < TOTAL; i += step) {
+      if (!doneSet.has(SENTENCES[i].id)) return SENTENCES[i];
+    }
+    return null;
+  }
+  // 현재 재생 순서의 첫 문장 (정순: 가장 앞 / 역순: 가장 뒤). filterDone=true면 미완료만.
+  function edgeOfOrder(filterDone) {
+    var i = reverseOn ? TOTAL - 1 : 0;
+    var step = reverseOn ? -1 : 1;
+    for (; i >= 0 && i < TOTAL; i += step) {
+      var s = SENTENCES[i];
+      if (filterDone && doneSet.has(s.id)) continue;
+      return s;
+    }
+    return SENTENCES[reverseOn ? TOTAL - 1 : 0];
+  }
+  // 문장 사이 반복 연습 여백(~2.8초)을 그대로 누리고 그 앞 침묵에 자리를 잡는다.
+  var PAUSE_LAND = 2.7;
+  function landingTime(s) {
+    var t = s.start - PAUSE_LAND;
+    return t > 0 ? t : 0;
+  }
 
   var savedCur = parseInt(store.get('curId', '0'), 10);
-  var curId = (savedCur && byId.has(savedCur)) ? savedCur : (firstUndoneId() || 1);
+  var curId = (savedCur && byId.has(savedCur)) ? savedCur : (reverseOn ? edgeOfOrder(onlyUndone).id : (firstUndoneId() || 1));
   var lastLocId = curId;
 
   /* ---------- cloud sync (Firebase Realtime Database REST API, plain fetch) ---------- */
@@ -816,10 +906,10 @@
   function focusIfCurrentDone() {
     if (audio && !audio.paused) return;
     if (!doneSet.has(curId)) return;
-    var next = firstUndoneId();
-    if (next === null) return;
-    curId = next; lastLocId = next; store.set('curId', String(next));
-    seekTo(cueTime(byId.get(next)));
+    var nextS = edgeOfOrder(true);
+    if (!nextS || doneSet.has(nextS.id)) return;
+    curId = nextS.id; lastLocId = nextS.id; store.set('curId', String(nextS.id));
+    seekTo(cueTime(nextS));
   }
   function onLocalMutation() {
     localRev++;
@@ -1029,14 +1119,50 @@
     focusText.classList.toggle('peek', !showKo && peekOn);
     koBtn.setAttribute('aria-pressed', showKo ? 'true' : 'false');
   }
+  function applyMeaningView() {
+    var on = meaningOnly;
+    var masked = on && !fEnRevealed;
+    focusText.classList.toggle('meaning-on', on);
+    focusText.classList.toggle('meaning-masked', masked);
+    fEn.hidden = masked;
+    enMaskBtn.hidden = !masked;
+    enHideBtn.hidden = !(on && fEnRevealed);
+    meaningBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    meaningBtn.setAttribute('aria-label', on ? '뜻만 보기 켜짐 · 영어 가림' : '뜻만 보기 · 영어 가리기');
+  }
   function applyFav() {
     var on = favSet.has(curId);
     favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     var svg = favBtn.querySelector('svg');
     if (svg) svg.classList.toggle('fill', on);
   }
+  function updateLearnProgress() {
+    // 학습완료를 제외한 미완료 문장 전체 대비, 현재 문장의 재생 순서상 위치(%)
+    var total = TOTAL - doneSet.size;
+    var value = 100, pct = 100, pctTxt = '100%', rankTxt = '모두 완료';
+    if (total > 0) {
+      var curIdx = idxById.get(curId);
+      var rank = 0;
+      for (var i = 0; i < TOTAL; i++) {
+        if (doneSet.has(SENTENCES[i].id)) continue;
+        if (reverseOn ? i >= curIdx : i <= curIdx) rank++;
+      }
+      if (rank > total) rank = total;
+      if (rank < 0) rank = 0;
+      value = rank / total * 100;
+      pct = Math.round(value);
+      pctTxt = (value < 10 ? String(Math.round(value * 10) / 10) : String(Math.round(value))) + '%';
+      rankTxt = rank + ' / ' + total;
+    }
+    lpPct.textContent = pctTxt;
+    lpRank.textContent = rankTxt;
+    lpBar.style.width = value.toFixed(2) + '%';
+    lpTrack.setAttribute('aria-valuenow', String(pct));
+    lpTrack.setAttribute('aria-valuetext', total > 0 ? ('미완료 ' + total + '문장 중 ' + pctTxt + ' 지점') : '모두 완료');
+  }
   function renderFocus() {
     var s = byId.get(curId);
+    if (focusShownId !== curId) { focusShownId = curId; fEnRevealed = false; }
     fNum.textContent = pad3(s.id);
     fTotal.textContent = String(TOTAL);
     var remain = TOTAL - doneSet.size;
@@ -1044,7 +1170,9 @@
     fEn.textContent = s.en;
     fKo.textContent = s.ko;
     applyKo();
+    applyMeaningView();
     applyFav();
+    updateLearnProgress();
   }
   function syncCurrentRow() {
     var rows = listEl.querySelectorAll('.row');
@@ -1063,6 +1191,13 @@
     speedBtn.setAttribute('aria-label', '재생 속도 ' + speed.toFixed(1) + '배, 눌러서 바꾸기');
   }
   function applyRepeat() { repeatBtn.setAttribute('aria-pressed', repeatOn ? 'true' : 'false'); }
+  function applyReverse() {
+    reverseBtn.setAttribute('aria-pressed', reverseOn ? 'true' : 'false');
+    reverseBtn.setAttribute('aria-label', reverseOn ? '뒤에서부터 듣기 켜짐 · 역순 재생' : '뒤에서부터 듣기');
+    revBadge.hidden = !reverseOn;
+    prevBtn.setAttribute('aria-label', reverseOn ? '이전 문장 (번호 뒤쪽)' : '이전 문장');
+    nextBtn.setAttribute('aria-label', reverseOn ? '다음 문장 (번호 앞쪽)' : '다음 문장');
+  }
   function applyOnly() { onlyBtn.setAttribute('aria-checked', onlyUndone ? 'true' : 'false'); }
   function applyTabs() {
     for (var i = 0; i < tabBtns.length; i++) {
@@ -1105,12 +1240,21 @@
     var main = el('button', 'row-main');
     main.type = 'button';
     main.dataset.pick = String(s.id);
-    main.setAttribute('aria-label', s.id + '번 문장 선택: ' + s.en);
+    main.setAttribute('aria-label', s.id + '번 문장 선택' + (meaningOnly ? ' (영어 가림)' : ': ' + s.en));
     if (s.id === curId) main.setAttribute('aria-current', 'true');
     main.appendChild(el('span', 'row-num', pad3(s.id)));
 
     var txt = el('span', 'row-txt');
-    txt.appendChild(el('span', 'row-en', s.en));
+    var enEl = el('span', 'row-en');
+    if (meaningOnly) {
+      wrap.classList.add('is-meaning');
+      enEl.dataset.reveal = String(s.id);
+      if (revealedIds.has(s.id)) { enEl.textContent = s.en; wrap.classList.add('is-revealed'); }
+      else { enEl.textContent = '탭해서 영어 확인'; enEl.classList.add('is-masked'); }
+    } else {
+      enEl.textContent = s.en;
+    }
+    txt.appendChild(enEl);
     txt.appendChild(el('span', 'row-ko', s.ko));
     main.appendChild(txt);
 
@@ -1213,6 +1357,15 @@
   var seekDragging = false;
   var bootCued = false;
   var rafId = null;
+  var prerollId = null;
+  var seekPending = false, seekPendingTimer = null;
+  // 시크 직후 잠시(seeked 이벤트 전까지)는 tick 판단을 멈춘다. 브라우저에 따라 시크가 비동기로 반영되면
+  // 아직 이전 위치를 돌려줘서 한 번 더 건너뛰어 버릴 수 있기 때문.
+  function holdTickForSeek() {
+    seekPending = true;
+    clearTimeout(seekPendingTimer);
+    seekPendingTimer = setTimeout(function () { seekPending = false; }, 1200);
+  }
 
   function fmt(t) {
     t = Math.max(0, Math.floor(t || 0));
@@ -1245,6 +1398,8 @@
   }
   function seekTo(t) {
     t = Math.max(0, Math.min(t, totalTime()));
+    prerollId = null;
+    holdTickForSeek();
     try { audio.currentTime = t; } catch (e) {}
     updateProgress(t);
   }
@@ -1258,9 +1413,23 @@
 
   function onPlayBtn() {
     if (!audio.paused) { audio.pause(); return; }
+    if (onlyUndone && doneSet.has(curId)) {
+      var skipTo = orderStep(curId, 1);
+      if (!skipTo) { showToast('미완료 문장을 모두 들었어요'); return; }
+      curId = skipTo.id; lastLocId = skipTo.id; store.set('curId', String(curId));
+      prerollId = null;
+      try { audio.currentTime = cueTime(skipTo); } catch (e) {}
+      renderFocus(); syncCurrentRow(); updateProgress(audio.currentTime);
+      audio.playbackRate = speed;
+      var pr = audio.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () { showToast('재생을 시작하지 못했어요'); });
+      return;
+    }
     var s = byId.get(curId);
     var t = audio.currentTime || 0;
     if (t < s.start - 0.25 || t >= s.end + 0.4) {
+      prerollId = null;
+      holdTickForSeek();
       try { audio.currentTime = cueTime(s); } catch (e) {}
     }
     audio.playbackRate = speed;
@@ -1270,33 +1439,71 @@
     }
   }
 
+  // 다음 재생 순서 문장으로 이동. 문장 사이 여백(타임라인상 침묵)에 자리를 잡기 때문에
+  // 학습완료 문장의 구간으로는 아예 들어가지 않고, 앞 음절이 새어나오지 않는다.
+  function advanceTo(target) {
+    curId = target.id; lastLocId = target.id; store.set('curId', String(curId));
+    var land = landingTime(target);
+    prerollId = (land < target.start - 0.05) ? target.id : null;
+    holdTickForSeek();
+    try { audio.currentTime = land; } catch (e) {}
+    renderFocus(); syncCurrentRow(); updateProgress(land);
+  }
+  function stopForEnd() {
+    audio.pause();
+    updateProgress(audio.currentTime);
+    showToast(reverseOn ? '뒤에서부터 다 들었어요' : (onlyUndone ? '미완료 문장을 모두 들었어요' : '재생을 마쳤어요'));
+  }
+
   function tick() {
     if (audio.paused || seekDragging) return;
     var t = audio.currentTime;
+    if (seekPending) { updateProgress(t); return; }
+
+    // 0) 다음 문장 앞 여백(반복 연습 시간)을 재생 중이면, 문장이 실제로 시작되는 순간에만 딱 바꿔 준다.
+    //    (그 전에 바꾸면 locate(t)가 앞 문장을 돌려줘서 카드가 한 프레임 풀리는 문제가 생긴다)
+    if (prerollId !== null) {
+      var ps = byId.get(prerollId);
+      if (t < ps.start) { updateProgress(t); return; }
+      prerollId = null;
+      curId = ps.id; lastLocId = ps.id; store.set('curId', String(curId));
+      renderFocus(); syncCurrentRow();
+    }
     var s = byId.get(curId);
 
     if (repeatOn) {
       if (t >= s.end + 0.16 || t < s.start - 0.5) {
+        prerollId = null;
         try { audio.currentTime = cueTime(s); } catch (e) {}
       }
       updateProgress(audio.currentTime);
       return;
     }
 
+    // 1) '미완료만 듣기' 중에 재생 중인 문장이 완료로 바뀌었으면(토글·원격 동기화 포함) 즉시 건너뛴다.
+    if (onlyUndone && doneSet.has(curId)) {
+      var skipDone = orderStep(curId, 1);
+      if (skipDone) { advanceTo(skipDone); return; }
+      stopForEnd();
+      return;
+    }
+
+    // 2) 현재 문장 발화가 끝나면 다음 재생 순서로 (학습완료 문장 구간은 진입 전에 건너뛴다)
+    if (t >= s.end + 0.02) {
+      var nxt = orderStep(curId, 1);
+      if (!nxt) { stopForEnd(); return; }
+      var naturalNext = !reverseOn && idxById.get(nxt.id) === idxById.get(s.id) + 1;
+      if (!naturalNext) { advanceTo(nxt); return; }
+      // 정순에서 바로 다음 문장이면 원래 타임라인 그대로 이어서 재생(사이 여백 유지)
+    }
+
+    // 3) 타임라인 위치 추적 (자연 연속 재생·직접 시크)
     var loc = locate(t);
     if (loc.id !== lastLocId) {
       if (onlyUndone && doneSet.has(loc.id)) {
-        var nx = nextUndoneAfter(loc.id);
-        if (nx) {
-          curId = nx.id; lastLocId = nx.id; store.set('curId', String(curId));
-          try { audio.currentTime = cueTime(nx); } catch (e) {}
-          renderFocus(); syncCurrentRow();
-          updateProgress(audio.currentTime);
-          return;
-        }
-        audio.pause();
-        updateProgress(t);
-        showToast('미완료 문장을 모두 들었어요');
+        var nx = orderStep(loc.id, 1);
+        if (nx) { advanceTo(nx); return; }
+        stopForEnd();
         return;
       }
       curId = loc.id; lastLocId = loc.id; store.set('curId', String(curId));
@@ -1315,7 +1522,7 @@
   }
 
   function skip(dir) {
-    var target = prevNextTarget(dir);
+    var target = orderStep(curId, dir);
     if (!target) {
       showToast(dir < 0 ? '처음 문장이에요' : '마지막 문장이에요', null, null, 1600);
       return;
@@ -1333,8 +1540,11 @@
     }
     var wasPlaying = !audio.paused;
     setDone(id, true);
-    var first = firstUndoneId();
-    var nxt = nextUndoneAfter(id) || (first ? byId.get(first) : null);
+    var nxt = undoneStep(id, 1);
+    if (!nxt) {
+      var first = edgeOfOrder(true);
+      if (first && !doneSet.has(first.id)) nxt = first;
+    }
     if (!nxt) {
       audio.pause();
       renderAll();
@@ -1364,17 +1574,33 @@
     syncPlayUI();
   });
   audio.addEventListener('pause', function () {
+    prerollId = null;
     syncPlayUI();
     updateProgress(audio.currentTime);
   });
   audio.addEventListener('ended', function () {
+    // 역순 재생에서 맨 끝 문장(298번)까지 듣고 파일 끝에 닿으면 다음 순서(앞 번호)로 이어간다.
+    if (!repeatOn) {
+      var endNxt = orderStep(curId, 1);
+      if (endNxt && (reverseOn || idxById.get(curId) !== TOTAL - 1)) {
+        advanceTo(endNxt);
+        audio.playbackRate = speed;
+        var ep = audio.play();
+        if (ep && typeof ep.catch === 'function') ep.catch(function () {});
+        return;
+      }
+    }
     syncPlayUI();
     updateProgress(totalTime());
     showToast('재생을 마쳤어요', null, null, 1800);
   });
   audio.addEventListener('timeupdate', function () {
     if (audio.paused) updateProgress(audio.currentTime);
-    else if (rafId === null) tick();
+    else { tick(); if (rafId === null) ensureLoop(); }
+  });
+  audio.addEventListener('seeked', function () {
+    seekPending = false;
+    clearTimeout(seekPendingTimer);
   });
   audio.addEventListener('loadedmetadata', function () {
     audio.playbackRate = speed;
@@ -1406,6 +1632,18 @@
       focusText.click();
     }
   });
+  enMaskBtn.addEventListener('click', function () {
+    if (!meaningOnly) return;
+    fEnRevealed = true;
+    applyMeaningView();
+  });
+  enHideBtn.addEventListener('click', function () {
+    fEnRevealed = false;
+    applyMeaningView();
+  });
+  fEn.addEventListener('click', function () {
+    if (meaningOnly && fEnRevealed) { fEnRevealed = false; applyMeaningView(); }
+  });
 
   seekEl.addEventListener('pointerdown', function () { seekDragging = true; });
   seekEl.addEventListener('touchstart', function () { seekDragging = true; }, { passive: true });
@@ -1418,6 +1656,7 @@
   window.addEventListener('pointerup', endSeek);
   seekEl.addEventListener('input', function () {
     var t = parseFloat(seekEl.value) || 0;
+    prerollId = null;
     try { audio.currentTime = t; } catch (e) {}
     var loc = locate(t);
     lastLocId = loc.id;
@@ -1430,6 +1669,8 @@
   seekEl.addEventListener('change', function () {
     seekDragging = false;
     var t = parseFloat(seekEl.value) || 0;
+    prerollId = null;
+    holdTickForSeek();
     try { audio.currentTime = t; } catch (e) {}
     var loc = locate(t);
     curId = loc.id; lastLocId = loc.id; store.set('curId', String(curId));
@@ -1450,12 +1691,47 @@
     applyRepeat();
     if (repeatOn && !audio.paused) tick();
   });
+  reverseBtn.addEventListener('click', function () {
+    reverseOn = !reverseOn;
+    lsSet('play_reverse', reverseOn ? '1' : '0');
+    var wasPlaying = !audio.paused;
+    var target = edgeOfOrder(onlyUndone);
+    curId = target.id; lastLocId = target.id; store.set('curId', String(curId));
+    prerollId = null;
+    try { audio.currentTime = cueTime(target); } catch (e) {}
+    applyReverse();
+    renderFocus(); syncCurrentRow(); updateProgress(audio.currentTime);
+    showToast(reverseOn ? ('뒤에서부터 듣기 · ' + target.id + '번부터 거꾸로 재생해요') : ('앞에서부터 듣기 · ' + target.id + '번부터 재생해요'), null, null, 2000);
+    if (wasPlaying) {
+      audio.playbackRate = speed;
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+  });
   koBtn.addEventListener('click', function () {
     showKo = !showKo;
     store.set('showKo', showKo ? '1' : '0');
     peekOn = false;
     clearTimeout(peekTimer);
+    if (!showKo && meaningOnly) {
+      meaningOnly = false;
+      lsSet('meaning_only', '0');
+      fEnRevealed = false;
+      revealedIds.clear();
+      applyMeaningView();
+      renderList();
+    }
     applyKo();
+  });
+  meaningBtn.addEventListener('click', function () {
+    meaningOnly = !meaningOnly;
+    lsSet('meaning_only', meaningOnly ? '1' : '0');
+    if (meaningOnly && !showKo) { showKo = true; store.set('showKo', '1'); applyKo(); }
+    fEnRevealed = false;
+    revealedIds.clear();
+    applyMeaningView();
+    renderList();
+    showToast(meaningOnly ? '뜻만 보기 · 영어를 가렸어요. 탭하면 확인할 수 있어요' : '뜻만 보기 꺼짐 · 영어를 다시 보여요', null, null, 2200);
   });
   favBtn.addEventListener('click', function () {
     var id = curId;
@@ -1502,9 +1778,29 @@
     applyOnly();
   });
 
+  function updateRowReveal(id) {
+    var rows = listEl.querySelectorAll('.row');
+    var revealed = revealedIds.has(id);
+    for (var i = 0; i < rows.length; i++) {
+      if (Number(rows[i].dataset.id) !== id) continue;
+      var enEl = rows[i].querySelector('.row-en');
+      if (!enEl) continue;
+      var s = byId.get(id);
+      enEl.textContent = revealed ? (s ? s.en : '') : '탭해서 영어 확인';
+      enEl.classList.toggle('is-masked', !revealed);
+      rows[i].classList.toggle('is-revealed', revealed);
+    }
+  }
   listEl.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var rv = t.closest('[data-reveal]');
+    if (rv && meaningOnly) {
+      var rvid = Number(rv.dataset.reveal);
+      if (revealedIds.has(rvid)) revealedIds.delete(rvid); else revealedIds.add(rvid);
+      updateRowReveal(rvid);
+      return;
+    }
     var restore = t.closest('[data-restore]');
     if (restore) {
       var rid = Number(restore.dataset.restore);
@@ -1560,6 +1856,8 @@
   nextBtn.appendChild(icon('next'));
   speedBtn.appendChild(icon('chevron'));
   repeatBtn.insertBefore(icon('repeat'), repeatBtn.firstChild);
+  reverseBtn.insertBefore(icon('reverseOrder'), reverseBtn.firstChild);
+  meaningBtn.insertBefore(icon('eyeOff'), meaningBtn.firstChild);
   favBtn.insertBefore(icon('star'), favBtn.firstChild);
   doneBtn.insertBefore(icon('check'), doneBtn.firstChild);
 
@@ -1567,6 +1865,7 @@
   audio.defaultPlaybackRate = speed;
   applySpeed();
   applyRepeat();
+  applyReverse();
   applyOnly();
   renderAll();
   initSync();
