@@ -1425,9 +1425,35 @@
       if (pr && typeof pr.catch === 'function') pr.catch(function () { showToast('재생을 시작하지 못했어요'); });
       return;
     }
+    // 텀(다음 문장 앞 2.7초 여백) 도중에 멈췄다 이어 듣는 경우: 화면은 방금 문장 그대로 두고
+    // 남은 여백부터 이어 재생한다. (여백이 이미 끝난 지점이면 표시를 새 문장으로 맞춘다)
+    if (prerollId !== null) {
+      var ps0 = byId.get(prerollId);
+      var t0 = audio.currentTime || 0;
+      if (t0 < ps0.start) {
+        audio.playbackRate = speed;
+        var p0 = audio.play();
+        if (p0 && typeof p0.catch === 'function') p0.catch(function () { showToast('재생을 시작하지 못했어요'); });
+        return;
+      }
+      prerollId = null;
+      curId = ps0.id; lastLocId = ps0.id; store.set('curId', String(curId));
+      renderFocus(); syncCurrentRow();
+      if (t0 >= ps0.end + 0.4) {
+        holdTickForSeek();
+        try { audio.currentTime = cueTime(ps0); } catch (e) {}
+      }
+      audio.playbackRate = speed;
+      var p1 = audio.play();
+      if (p1 && typeof p1.catch === 'function') p1.catch(function () { showToast('재생을 시작하지 못했어요'); });
+      return;
+    }
     var s = byId.get(curId);
     var t = audio.currentTime || 0;
-    if (t < s.start - 0.25 || t >= s.end + 0.4) {
+    // 방금 문장이 끝난 뒤의 여백(텀)에 멈춰 있으면 그 지점부터 이어 재생한다.
+    // (방금 문장을 보며 따라 읽던 중 멈춤 → 다시 누르면 남은 텀이 지나고 다음 문장이 시작된다)
+    var inGapAfterCur = !repeatOn && t >= s.end + 0.02 && t < totalTime() && locate(t).id === s.id && !!orderStep(curId, 1);
+    if (!inGapAfterCur && (t < s.start - 0.25 || t >= s.end + 0.4)) {
       prerollId = null;
       holdTickForSeek();
       try { audio.currentTime = cueTime(s); } catch (e) {}
@@ -1441,13 +1467,19 @@
 
   // 다음 재생 순서 문장으로 이동. 문장 사이 여백(타임라인상 침묵)에 자리를 잡기 때문에
   // 학습완료 문장의 구간으로는 아예 들어가지 않고, 앞 음절이 새어나오지 않는다.
-  function advanceTo(target) {
-    curId = target.id; lastLocId = target.id; store.set('curId', String(curId));
+  // 화면(포커스 카드·목록 하이라이트·진행률)은 방금 들은 문장을 그대로 유지하고, 새 문장이
+  // 실제로 시작되는 순간(tick의 preroll 확인)에만 바꿔 준다. → 텀 동안 방금 문장을 보며 따라 읽을 수 있다.
+  function advanceTo(target, immediate) {
     var land = landingTime(target);
-    prerollId = (land < target.start - 0.05) ? target.id : null;
+    var hasPreroll = land < target.start - 0.05;
+    prerollId = hasPreroll ? target.id : null;
+    if (!hasPreroll || immediate) {
+      curId = target.id; lastLocId = target.id; store.set('curId', String(curId));
+      renderFocus(); syncCurrentRow();
+    }
     holdTickForSeek();
     try { audio.currentTime = land; } catch (e) {}
-    renderFocus(); syncCurrentRow(); updateProgress(land);
+    updateProgress(land);
   }
   function stopForEnd() {
     audio.pause();
@@ -1464,6 +1496,14 @@
     //    (그 전에 바꾸면 locate(t)가 앞 문장을 돌려줘서 카드가 한 프레임 풀리는 문제가 생긴다)
     if (prerollId !== null) {
       var ps = byId.get(prerollId);
+      if (onlyUndone && doneSet.has(ps.id)) {
+        // 여백 도중에 이 문장이 완료로 바뀌었으면(원격 동기화 등) 완료 구간으로 들어가기 전에 다시 건너뛴다.
+        var pdone = orderStep(ps.id, 1);
+        if (pdone) { advanceTo(pdone); return; }
+        prerollId = null;
+        stopForEnd();
+        return;
+      }
       if (t < ps.start) { updateProgress(t); return; }
       prerollId = null;
       curId = ps.id; lastLocId = ps.id; store.set('curId', String(curId));
@@ -1481,9 +1521,10 @@
     }
 
     // 1) '미완료만 듣기' 중에 재생 중인 문장이 완료로 바뀌었으면(토글·원격 동기화 포함) 즉시 건너뛴다.
+    //    (지금 보이던 문장이 완료되어 목록에서도 빠지는 경우이니 화면도 바로 다음 문장으로 바꾼다)
     if (onlyUndone && doneSet.has(curId)) {
       var skipDone = orderStep(curId, 1);
-      if (skipDone) { advanceTo(skipDone); return; }
+      if (skipDone) { advanceTo(skipDone, true); return; }
       stopForEnd();
       return;
     }
@@ -1574,7 +1615,7 @@
     syncPlayUI();
   });
   audio.addEventListener('pause', function () {
-    prerollId = null;
+    // 텀(여백) 도중 일시정지해도 아직 시작 안 한 다음 문장(prerollId)은 유지한다.
     syncPlayUI();
     updateProgress(audio.currentTime);
   });
